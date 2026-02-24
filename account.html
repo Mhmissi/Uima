@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account - UIMA</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpeg">
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body { background: #f8f5f1; font-family: 'Inter', 'Playfair Display', serif; min-height: 100vh; color: #47392a; }
+    .account-container { max-width: 700px; margin: 3rem auto 2rem auto; background: #fff; border-radius: 18px; box-shadow: 0 4px 24px rgba(139,69,19,0.07); padding: 2.2rem 1.5rem; }
+    .account-title { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: #8B4513; margin-bottom: 1.2rem; }
+    .profile-section { background: #faf7f3; border-radius: 10px; padding: 1.2rem 1rem; margin-bottom: 2rem; box-shadow: 0 1px 4px #8B451311; }
+    .profile-row { display: flex; gap: 1.2em; margin-bottom: 0.7em; align-items: center; }
+    .profile-label { width: 110px; color: #8B4513; font-weight: 600; }
+    .profile-value { color: #47392a; }
+    .profile-edit-btn { background: #8B4513; color: #fff; border: none; border-radius: 7px; padding: 0.4em 1.2em; font-weight: 600; cursor: pointer; margin-left: 1em; }
+    .profile-edit-btn:hover { background: #a05d2a; }
+    .profile-form input { border-radius: 6px; border: 1px solid #c9a06c; padding: 0.4em 0.8em; font-size: 1.05em; background: #fff; margin-bottom: 0.3em; }
+    .profile-form { display: flex; flex-direction: column; gap: 0.7em; margin-top: 0.7em; }
+    .orders-section { background: #faf7f3; border-radius: 10px; padding: 1.2rem 1rem; box-shadow: 0 1px 4px #8B451311; }
+    .orders-title { font-size: 1.2rem; font-weight: 700; color: #8B4513; margin-bottom: 1em; }
+    table.orders-table { width: 100%; border-collapse: collapse; font-size: 1.01em; }
+    .orders-table th, .orders-table td { padding: 0.7em 0.5em; text-align: left; }
+    .orders-table th { color: #8B4513; font-weight: 700; border-bottom: 2px solid #e7d3b7; }
+    .orders-table td { border-bottom: 1px solid #f0f0f0; }
+    .order-status { font-weight: 600; border-radius: 6px; padding: 0.2em 0.7em; font-size: 0.98em; }
+    .order-status.Pending { background: #ffe2b0; color: #8B4513; }
+    .order-status.Processing { background: #f7e4c5; color: #8B4513; }
+    .order-status.Shipped { background: #c9a06c; color: #fff; }
+    .order-status.Completed { background: #27ae60; color: #fff; }
+    .order-status.Cancelled { background: #e74c3c; color: #fff; }
+    @media (max-width: 800px) { .account-container { padding: 1rem 0.2rem; } }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <img src="logo.jpeg" alt="UIMA Logo" class="logo-image">
+      </div>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="products.html" class="nav-link">Products</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="navbar-login" id="navbar-login"></div>
+      <div class="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+  <div class="account-container">
+    <button id="logout-btn" style="float:right;background:#e74c3c;color:#fff;border:none;border-radius:7px;padding:0.4em 1.2em;font-weight:600;cursor:pointer;">Logout</button>
+    <div class="account-title">My Account</div>
+    <div class="profile-section" id="profile-section"></div>
+    <div class="orders-section">
+      <div class="orders-title">My Orders</div>
+      <table class="orders-table" id="orders-table">
+        <thead>
+          <tr><th>ID</th><th>Date</th><th>Status</th><th>Items</th><th>Total</th></tr>
+        </thead>
+        <tbody id="orders-tbody"></tbody>
+      </table>
+      <div id="no-orders" style="color:#aaa;text-align:center;margin-top:1em;display:none;">No orders yet.</div>
+    </div>
+    <!-- Order Details Modal -->
+    <div id="order-modal" class="modal" style="display:none;">
+      <div class="modal-content" style="max-width:420px;">
+        <span class="close" id="close-order-modal" style="float:right;font-size:1.5em;cursor:pointer;">&times;</span>
+        <div id="order-modal-content"></div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.7/dist/umd/supabase.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+  // Navbar login/account logic
+  function renderNavbarLogin() {
+    const navLogin = document.getElementById('navbar-login');
+    const user = JSON.parse(sessionStorage.getItem('uima_user') || 'null');
+    const back = encodeURIComponent(window.location.pathname + window.location.search);
+    if (!user) {
+      navLogin.innerHTML = `<a href="login.html?back=${back}" class="nav-link nav-login-btn" style="margin-left:1.2em;padding:0.5em 1.2em;border-radius:7px;background:#8B4513;color:#fff;font-weight:600;text-decoration:none;transition:background 0.18s;">Login</a>`;
+    } else {
+      navLogin.innerHTML = `<span class="nav-link nav-login-btn" style="margin-left:1.2em;padding:0.5em 1.2em;border-radius:7px;background:#e7d3b7;color:#8B4513;font-weight:600;opacity:0.85;cursor:default;">${user.name.split(' ')[0]}</span>`;
+    }
+  }
+  renderNavbarLogin();
+
+  // Profile section
+  function renderProfile() {
+    const user = JSON.parse(sessionStorage.getItem('uima_user') || 'null');
+    const section = document.getElementById('profile-section');
+    if (!user) {
+      section.innerHTML = '<div style="color:#e74c3c;font-weight:600;">You are not logged in. <a href="login.html?back=account.html">Login here</a>.</div>';
+      return;
+    }
+    section.innerHTML = `
+      <div class="profile-row"><span class="profile-label">Name:</span><span class="profile-value">${user.name}</span></div>
+      <div class="profile-row"><span class="profile-label">Email:</span><span class="profile-value">${user.email}</span></div>
+      <div class="profile-row"><span class="profile-label">Address:</span><span class="profile-value">${user.address || ''}</span></div>
+      <div class="profile-row"><span class="profile-label">Phone:</span><span class="profile-value">${user.phone || ''}</span></div>
+      <button class="profile-edit-btn" onclick="showProfileEdit()">Edit Profile</button>
+      <div id="profile-confirm" style="color:#27ae60;font-weight:600;margin-top:0.7em;display:none;"></div>
+    `;
+  }
+  function showProfileEdit() {
+    const user = JSON.parse(sessionStorage.getItem('uima_user') || 'null');
+    const section = document.getElementById('profile-section');
+    section.innerHTML = `
+      <form class="profile-form" id="profile-form">
+        <label>Name:<br><input type="text" id="edit-name" value="${user.name}" required></label>
+        <label>Address:<br><input type="text" id="edit-address" value="${user.address || ''}" required></label>
+        <label>Phone:<br><input type="tel" id="edit-phone" value="${user.phone || ''}" required></label>
+        <label>Password:<br><input type="password" id="edit-password" placeholder="New password (leave blank to keep current)"></label>
+        <button type="submit" class="profile-edit-btn">Save</button>
+        <button type="button" class="profile-edit-btn" style="background:#e7d3b7;color:#8B4513;" onclick="renderProfile()">Cancel</button>
+      </form>
+      <div id="profile-confirm" style="color:#27ae60;font-weight:600;margin-top:0.7em;display:none;"></div>
+    `;
+    document.getElementById('profile-form').onsubmit = function(e) {
+      e.preventDefault();
+      const name = document.getElementById('edit-name').value.trim();
+      const address = document.getElementById('edit-address').value.trim();
+      const phone = document.getElementById('edit-phone').value.trim();
+      const password = document.getElementById('edit-password').value;
+      if (!name || !address || !phone) return;
+      let user = JSON.parse(sessionStorage.getItem('uima_user') || 'null');
+      user.name = name;
+      user.address = address;
+      user.phone = phone;
+      if (password) user.password = password;
+      // Update in localStorage
+      let users = JSON.parse(localStorage.getItem('uima_users') || '[]');
+      users = users.map(u => u.email === user.email ? user : u);
+      localStorage.setItem('uima_users', JSON.stringify(users));
+      sessionStorage.setItem('uima_user', JSON.stringify(user));
+      document.getElementById('profile-confirm').textContent = 'Profile updated!';
+      document.getElementById('profile-confirm').style.display = 'block';
+      setTimeout(() => { renderProfile(); }, 1200);
+    };
+  }
+  renderProfile();
+
+  // Orders section (Supabase)
+  async function renderOrders() {
+    const user = JSON.parse(sessionStorage.getItem('uima_user') || 'null');
+    const tbody = document.getElementById('orders-tbody');
+    const noOrders = document.getElementById('no-orders');
+    if (!user) { tbody.innerHTML = ''; noOrders.style.display = 'block'; return; }
+    // Fetch orders for this user from Supabase
+    const { data: orders, error } = await supabaseClient
+      .from('orders')
+      .select('*')
+      .eq('customer_email', user.email)
+      .order('created_at', { ascending: false });
+    if (error || !orders.length) { tbody.innerHTML = ''; noOrders.style.display = 'block'; return; }
+    noOrders.style.display = 'none';
+    tbody.innerHTML = orders.map(order => `
+      <tr class="order-row" data-order-id="${order.id}" style="cursor:pointer;">
+        <td>${order.id}</td>
+        <td>${new Date(order.created_at).toLocaleDateString()}</td>
+        <td><span class="order-status ${order.status}">${order.status}</span></td>
+        <td>${order.items.map(i => `${i.name} x${i.quantity}`).join('<br>')}</td>
+        <td>${order.currency || 'TND'} ${order.total}</td>
+      </tr>
+    `).join('');
+    // Add click event for order details
+    document.querySelectorAll('.order-row').forEach(row => {
+      row.onclick = function() { showOrderModal(row.getAttribute('data-order-id'), orders); };
+    });
+  }
+  // Order details modal logic (Supabase)
+  function showOrderModal(orderId, ordersArr) {
+    const order = (ordersArr || []).find(o => o.id == orderId);
+    if (!order) return;
+    const modal = document.getElementById('order-modal');
+    const content = document.getElementById('order-modal-content');
+    content.innerHTML = `
+      <h3 style="color:#8B4513;">Order #${order.id}</h3>
+      <div style="margin-bottom:0.7em;color:#888;">${new Date(order.created_at).toLocaleString()}</div>
+      <div><b>Status:</b> <span class="order-status ${order.status}">${order.status}</span></div>
+      <div style="margin:0.7em 0;"><b>Items:</b><br>${order.items.map(i => `${i.name} x${i.quantity} <span style='color:#888;'>(${order.currency || 'TND'} ${i.price})</span>`).join('<br>')}</div>
+      <div><b>Total:</b> ${order.currency || 'TND'} ${order.total}</div>
+      <button id="reorder-btn" style="margin-top:1em;background:#8B4513;color:#fff;border:none;border-radius:7px;padding:0.4em 1.2em;font-weight:600;cursor:pointer;">Reorder</button>
+    `;
+    modal.style.display = 'block';
+    document.getElementById('reorder-btn').onclick = function() {
+      // Add all items to cart
+      let cart = JSON.parse(localStorage.getItem('uima_cart') || '[]');
+      order.items.forEach(item => {
+        const existing = cart.find(c => c.id === item.id);
+        if (existing) existing.quantity += item.quantity;
+        else cart.push({ ...item });
+      });
+      localStorage.setItem('uima_cart', JSON.stringify(cart));
+      modal.style.display = 'none';
+      alert('Items added to cart!');
+    };
+  }
+  document.getElementById('close-order-modal').onclick = function() {
+    document.getElementById('order-modal').style.display = 'none';
+  };
+
+  // Logout logic
+  document.getElementById('logout-btn').onclick = function() {
+    sessionStorage.removeItem('uima_user');
+    window.location.href = 'index.html';
+  };
+
+  // On page load, render orders
+  document.addEventListener('DOMContentLoaded', renderOrders);
+  </script>
+</body>
+</html> 

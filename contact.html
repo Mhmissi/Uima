@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="contact.title">Contact Us - UIMA Artisan Woodcraft & Natural Products</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="logo.jpeg" alt="UIMA Logo" class="logo-image">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link" data-translate="nav.home">Home</a></li>
+                <li><a href="products.html" class="nav-link" data-translate="nav.products">Products</a></li>
+                <li><a href="about.html" class="nav-link" data-translate="nav.about">About</a></li>
+                <li><a href="contact.html" class="nav-link active" data-translate="nav.contact">Contact</a></li>
+                <li><a href="#cart" class="nav-link cart-icon"><i class="fas fa-shopping-bag"></i><span class="cart-count">0</span></a></li>
+            </ul>
+            <div class="navbar-login" id="navbar-login"></div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title" data-translate="contact.getInTouch">Get in Touch</h1>
+            <p class="page-subtitle" data-translate="contact.subtitle">We'd love to hear from you</p>
+        </div>
+    </section>
+
+    <!-- Add loading spinner before contact content loads -->
+    <div id="contact-loading-spinner" class="loading-spinner" style="display:none;"></div>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3 data-translate="contact.connect">Connect with UIMA</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4 data-translate="contact.location">Location</h4>
+                            <p>Aindrahem, Tunisia</p>
+                            <p data-translate="contact.location.desc">Visit our workshop and see our artisans at work</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4 data-translate="contact.email">Email</h4>
+                            <p>hmissihmissi350@gmail.com</p>
+                            <p data-translate="contact.email.desc">We respond within 24 hours</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4 data-translate="contact.phone">Phone</h4>
+                            <p>+216 92 260 837</p>
+                            <p data-translate="contact.phone.desc">Available Mon-Fri, 9AM-6PM (Tunisia time)</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-instagram"></i>
+                        <div>
+                            <h4 data-translate="contact.instagram">Instagram</h4>
+                            <p>@uima_crafts</p>
+                            <p data-translate="contact.instagram.desc">Follow us for latest updates and behind-the-scenes</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-facebook"></i>
+                        <div>
+                            <h4 data-translate="contact.facebook">Facebook</h4>
+                            <p>UIMA Artisan Crafts</p>
+                            <p data-translate="contact.facebook.desc">Connect with our community</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4 data-translate="contact.hours">Business Hours</h4>
+                            <p data-translate="contact.hours.weekdays">Monday - Friday: 9:00 AM - 6:00 PM</p>
+                            <p data-translate="contact.hours.saturday">Saturday: 9:00 AM - 2:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form" method="POST">
+                    <h3 data-translate="contact.sendMessage">Send us a Message</h3>
+                    <div class="form-group">
+                        <input type="text" name="name" data-translate-placeholder="contact.form.name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" data-translate-placeholder="contact.form.email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="subject" data-translate-placeholder="contact.form.subject" placeholder="Subject" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="message" data-translate-placeholder="contact.form.message" placeholder="Your Message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" data-translate="contact.form.send">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title" data-translate="contact.faq.title">Frequently Asked Questions</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h3 data-translate="contact.faq.shipping.question">How long does shipping take?</h3>
+                    <p data-translate="contact.faq.shipping.answer">Shipping typically takes 5-7 business days within Tunisia and 10-14 days for international orders. We carefully package each item to ensure safe delivery.</p>
+                </div>
+                <div class="faq-item">
+                    <h3 data-translate="contact.faq.sustainable.question">Are your products sustainable?</h3>
+                    <p data-translate="contact.faq.sustainable.answer">Yes! All our products are made from locally sourced, sustainable materials. We use traditional techniques that have minimal environmental impact.</p>
+                </div>
+                <div class="faq-item">
+                    <h3 data-translate="contact.faq.workshop.question">Can I visit your workshop?</h3>
+                    <p data-translate="contact.faq.workshop.answer">Absolutely! We welcome visitors to our workshop in Aindrahem. Please contact us in advance to schedule a visit and see our artisans at work.</p>
+                </div>
+                <div class="faq-item">
+                    <h3 data-translate="contact.faq.custom.question">Do you offer custom orders?</h3>
+                    <p data-translate="contact.faq.custom.answer">Yes, we love creating custom pieces! Contact us with your requirements and we'll work with you to create something truly special.</p>
+                </div>
+                <div class="faq-item">
+                    <h3 data-translate="contact.faq.payment.question">What payment methods do you accept?</h3>
+                    <p data-translate="contact.faq.payment.answer">We accept E-DINAR and payment on delivery within Tunisia.</p>
+                    <p data-translate="contact.faq.payment.answer">We accept all major credit cards, bank transfers, and cash on delivery within Tunisia. International orders can be paid via credit card or PayPal.</p>
+                </div>
+                <div class="faq-item">
+                    <h3 data-translate="contact.faq.international.question">Do you ship internationally?</h3>
+                    <p data-translate="contact.faq.international.answer">Yes, we ship worldwide! We carefully package each item and provide tracking information for all international shipments.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <h2 class="section-title" data-translate="contact.findUs">Find Us</h2>
+            <div class="map-placeholder">
+                <div class="map-content">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Aindrahem, Tunisia</h3>
+                    <p data-translate="contact.map.desc1">Our workshop is located in the heart of Aindrahem, where traditional craftsmanship meets modern elegance.</p>
+                    <p data-translate="contact.map.desc2">Come visit us and experience the beauty of Tunisian woodcraft firsthand.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>UIMA</h3>
+                    <p data-translate="footer.description">Artisan woodcraft and natural products from the heart of Tunisia.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.quickLinks">Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html" data-translate="nav.home">Home</a></li>
+                        <li><a href="products.html" data-translate="nav.products">Products</a></li>
+                        <li><a href="about.html" data-translate="nav.about">About</a></li>
+                        <li><a href="contact.html" data-translate="nav.contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.categories">Categories</h4>
+                    <ul>
+                        <li><a href="products.html?category=woodcraft" data-translate="categories.woodcraft">Woodcraft</a></li>
+                        <li><a href="products.html?category=natural" data-translate="categories.natural">Natural Products</a></li>
+                        <li><a href="products.html?category=traditional" data-translate="categories.traditional">Traditional Items</a></li>
+                        <li><a href="products.html" data-translate="categories.all">All Products</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-translate="footer.copyright">&copy; 2024 UIMA. All rights reserved. Crafted with love in Aindrahem, Tunisia by Mohamed Hmissi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 data-translate="cart.title">Shopping Cart</h2>
+            <div id="cart-items"></div>
+            <div class="cart-total">
+                <h3 data-translate="cart.total">Total: <span id="cart-total">$0.00</span></h3>
+                <button class="btn btn-primary" data-translate="cart.checkout">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.7/dist/umd/supabase.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+    // Show loading spinner while contact content loads
+    const spinner = document.getElementById('contact-loading-spinner');
+    spinner.style.display = 'block';
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(() => { spinner.style.display = 'none'; }, 1000); // Simulate loading delay
+    });
+
+    // Add login/account button to navbar
+    function renderNavbarLogin() {
+        const navLogin = document.getElementById('navbar-login');
+        const user = JSON.parse(sessionStorage.getItem('uima_user') || 'null');
+        const back = encodeURIComponent(window.location.pathname + window.location.search);
+        if (!user) {
+            navLogin.innerHTML = `<a href=\"login.html?back=${back}\" class=\"nav-link nav-login-btn\" style=\"margin-left:1.2em;padding:0.5em 1.2em;border-radius:7px;background:#8B4513;color:#fff;font-weight:600;text-decoration:none;transition:background 0.18s;\">Login</a>`;
+        } else {
+            navLogin.innerHTML = `<span class=\"nav-link nav-login-btn\" style=\"margin-left:1.2em;padding:0.5em 1.2em;border-radius:7px;background:#e7d3b7;color:#8B4513;font-weight:600;opacity:0.85;cursor:default;\">${user.name.split(' ')[0]}</span>`;
+        }
+    }
+    renderNavbarLogin();
+    </script>
+</body>
+</html> 

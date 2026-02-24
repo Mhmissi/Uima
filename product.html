@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details - UIMA</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpeg">
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    body {
+      background: #f8f5f1;
+      font-family: 'Inter', 'Playfair Display', serif;
+      min-height: 100vh;
+      color: #47392a;
+    }
+    .single-product-container {
+      max-width: 900px;
+      margin: 3rem auto 2rem auto;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(139,69,19,0.07);
+      padding: 2.2rem 1.5rem 1.5rem 1.5rem;
+      display: flex;
+      gap: 2.2rem;
+      flex-wrap: wrap;
+      position: relative;
+    }
+    .single-gallery {
+      flex: 1 1 320px;
+      min-width: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.1rem;
+      background: #faf7f3;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(139,69,19,0.04);
+      padding: 1rem 1rem 1.2rem 1rem;
+      position: relative;
+    }
+    .single-main-image {
+      max-width: 300px;
+      max-height: 300px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(139,69,19,0.07);
+      object-fit: contain;
+      background: #fff8f0;
+      margin-bottom: 0.5rem;
+      transition: box-shadow 0.18s, transform 0.18s;
+      cursor: zoom-in;
+    }
+    .single-main-image:hover {
+      box-shadow: 0 4px 16px rgba(139,69,19,0.10);
+      transform: scale(1.01);
+    }
+    .single-thumbnails {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 0.1rem;
+    }
+    .single-thumbnails img {
+      max-width: 44px;
+      max-height: 44px;
+      border-radius: 6px;
+      border: 1.5px solid #e7d3b7;
+      background: #fff8f0;
+      box-shadow: 0 1px 4px rgba(139,69,19,0.04);
+      cursor: pointer;
+      transition: border 0.18s, box-shadow 0.18s, transform 0.13s;
+      opacity: 0.85;
+    }
+    .single-thumbnails img.selected, .single-thumbnails img:hover {
+      border: 1.5px solid #8B4513;
+      box-shadow: 0 2px 8px rgba(139,69,19,0.10);
+      opacity: 1;
+      transform: scale(1.04);
+    }
+    .single-product-details {
+      flex: 2 1 320px;
+      min-width: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      padding-top: 0.1rem;
+    }
+    .single-product-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #47392a;
+      margin-bottom: 0.2rem;
+      letter-spacing: 0.01em;
+      font-family: 'Playfair Display', serif;
+    }
+    .single-product-description {
+      color: #6d5c4a;
+      font-size: 1.08rem;
+      line-height: 1.6;
+      margin-bottom: 0.7rem;
+      font-family: 'Inter', serif;
+      letter-spacing: 0.01em;
+    }
+    .single-product-price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #8B4513;
+      margin-bottom: 0.5rem;
+      background: #f8f5f1;
+      border-radius: 6px;
+      padding: 0.4rem 1rem;
+      display: inline-block;
+      box-shadow: 0 1px 4px #c97c2b0a;
+      letter-spacing: 0.01em;
+    }
+    .single-product-variants {
+      margin-bottom: 0.7rem;
+      font-size: 1.01rem;
+      color: #47392a;
+      font-weight: 500;
+      background: #faf7f3;
+      border-radius: 5px;
+      padding: 0.3rem 0.7rem;
+      box-shadow: 0 1px 4px #8B451311;
+      display: inline-block;
+    }
+    .single-product-variants label {
+      font-weight: 600;
+      color: #8B4513;
+      margin-right: 0.5rem;
+      font-size: 1.01rem;
+    }
+    .single-product-variants span {
+      margin-right: 0.7em;
+      font-weight: 500;
+      color: #6d5c4a;
+    }
+    .single-add-to-cart {
+      margin-top: 1rem;
+      width: 100%;
+      font-size: 1.08rem;
+      padding: 0.8rem 0;
+      border-radius: 8px;
+      background: #8B4513;
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      box-shadow: 0 1.5px 6px #8B451322;
+      letter-spacing: 0.02em;
+      transition: background 0.18s, box-shadow 0.18s, transform 0.12s;
+      cursor: pointer;
+    }
+    .single-add-to-cart:hover:not([disabled]) {
+      background: #a05d2a;
+      box-shadow: 0 2px 12px #8B451322;
+      transform: scale(1.01);
+    }
+    .single-add-to-cart[disabled] {
+      background: #e7d3b7;
+      color: #fff8f0;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+    .single-reviews {
+      margin-top: 2rem;
+      background: #faf7f3;
+      border-radius: 10px;
+      padding: 1.1rem 1rem 0.7rem 1rem;
+      box-shadow: 0 1.5px 6px rgba(139,69,19,0.04);
+      min-width: 180px;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+    }
+    .average-rating {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: #8B4513;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+    }
+    .review-item {
+      background: #fff;
+      border-radius: 7px;
+      box-shadow: 0 1px 4px #8B451311;
+      padding: 0.5em 0.8em 0.5em 0.8em;
+      margin-bottom: 0.5em;
+      font-size: 0.99rem;
+      color: #6d5c4a;
+      display: flex;
+      flex-direction: column;
+      gap: 0.1em;
+      position: relative;
+    }
+    .review-item b {
+      color: #8B4513;
+      font-size: 1.01em;
+      font-family: 'Playfair Display', serif;
+    }
+    .review-form {
+      margin-top: 0.7em;
+      display: flex;
+      gap: 0.4em;
+      flex-wrap: wrap;
+      align-items: center;
+      background: #fff8f0;
+      border-radius: 6px;
+      padding: 0.5em 0.5em 0.3em 0.5em;
+      box-shadow: 0 1px 4px #8B451311;
+    }
+    .review-form input, .review-form select {
+      border-radius: 5px;
+      border: 1px solid #c9a06c;
+      padding: 0.3em 0.7em;
+      font-size: 0.99em;
+      background: #fff;
+      margin-bottom: 0.2em;
+    }
+    .review-form button {
+      background: #8B4513;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.3em 1em;
+      font-weight: 600;
+      font-size: 0.99em;
+      cursor: pointer;
+      box-shadow: 0 1px 4px #8B451322;
+      transition: background 0.18s, box-shadow 0.18s, transform 0.11s;
+    }
+    .review-form button:hover {
+      background: #a05d2a;
+      box-shadow: 0 2px 8px #8B451322;
+      transform: scale(1.01);
+    }
+    /* Breadcrumbs */
+    .breadcrumbs {
+      margin: 1.5rem auto 1rem auto;
+      max-width: 900px;
+      font-size: 1.01rem;
+      color: #8B4513;
+      font-family: 'Inter', serif;
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      gap: 0.4em;
+      background: #faf7f3;
+      border-radius: 6px;
+      padding: 0.4em 1em;
+      box-shadow: 0 1px 4px #8B451311;
+    }
+    .breadcrumbs a {
+      color: #8B4513;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.15s;
+    }
+    .breadcrumbs a:hover {
+      color: #a05d2a;
+      text-decoration: underline;
+    }
+    .crumb-sep {
+      color: #8B4513;
+      font-weight: 700;
+      font-size: 1.05em;
+    }
+    /* Responsive */
+    @media (max-width: 1000px) {
+      .single-product-container { flex-direction: column; align-items: center; gap: 1.5rem; }
+      .single-product-details { min-width: 0; }
+    }
+    @media (max-width: 600px) {
+      .single-product-container { padding: 0.7rem 0.1rem; }
+      .single-gallery { min-width: 0; padding: 0.4rem 0.1rem 0.7rem 0.1rem; }
+      .single-main-image { max-width: 96vw; max-height: 44vw; }
+      .single-product-details { padding: 0.1rem 0.1rem; }
+      .single-reviews { padding: 0.7rem 0.2rem 0.4rem 0.2rem; }
+    }
+    /* Zoom modal */
+    #zoom-modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(30,20,10,0.85);
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s;
+    }
+    #zoom-modal[style*="display: flex"] {
+      display: flex !important;
+      animation: fadeInZoom 0.18s;
+    }
+    @keyframes fadeInZoom {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    #zoom-img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px #0008;
+      transition: transform 0.18s;
+      background: #fff8f0;
+    }
+    #zoom-close {
+      position: absolute;
+      top: 2vw;
+      right: 3vw;
+      font-size: 2.1rem;
+      color: #fff;
+      cursor: pointer;
+      font-weight: bold;
+      text-shadow: 0 1px 4px #000a;
+      transition: color 0.15s;
+    }
+    #zoom-close:hover {
+      color: #8B4513;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <img src="logo.jpeg" alt="UIMA Logo" class="logo-image">
+      </div>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link" data-translate="nav.home">Home</a></li>
+        <li><a href="products.html" class="nav-link" data-translate="nav.products">Products</a></li>
+        <li><a href="about.html" class="nav-link" data-translate="nav.about">About</a></li>
+        <li><a href="contact.html" class="nav-link" data-translate="nav.contact">Contact</a></li>
+        <li><a href="#cart" class="nav-link cart-icon"><i class="fas fa-shopping-bag"></i><span class="cart-count">0</span></a></li>
+      </ul>
+      <div class="navbar-login" id="navbar-login"></div>
+      <div class="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <div id="single-product" class="single-product-container"></div>
+
+    <!-- Image Zoom Modal -->
+  <div id="zoom-modal" style="display:none;position:fixed;z-index:9999;top:0;left:0;width:100vw;height:100vh;background:rgba(30,20,10,0.85);align-items:center;justify-content:center;">
+    <img id="zoom-img" src="" alt="Zoomed" style="max-width:90vw;max-height:90vh;border-radius:18px;box-shadow:0 8px 40px #0008;transition:transform 0.2s;">
+    <span id="zoom-close" style="position:absolute;top:2vw;right:3vw;font-size:2.5rem;color:#fff;cursor:pointer;font-weight:bold;">&times;</span>
+  </div>
+
+  <!-- Cart Modal -->
+  <div id="cart-modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2 data-translate="cart.title">Shopping Cart</h2>
+      <div id="cart-items"></div>
+      <div id="cart-total"></div>
+      <button class="btn btn-primary" data-translate="cart.checkout">Checkout</button>
+    </div>
+  </div>
+
+  <!-- Add Supabase client script FIRST -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.7/dist/umd/supabase.min.js"></script>
+  <script src="database.js"></script>
+  <script src="script.js"></script>
+  <script>
+  // Get product ID from URL (as string, not number)
+  function getUrlParameter(name) {
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get(name);
+  }
+  const productId = getUrlParameter('id');
+
+  async function loadProductAndRender() {
+    try {
+      // Fetch product from Supabase using global supabaseClient
+      const { data: product, error } = await supabaseClient
+        .from('products')
+        .select('*')
+        .eq('id', productId)
+        .single();
+      if (error || !product) {
+        console.error('Supabase error:', error);
+        document.getElementById('single-product').innerHTML = '<div style="color:#e74c3c;font-size:1.3rem;text-align:center;">Product not found or error loading product.</div>';
+        return;
+      }
+      // Gallery
+      let images = [];
+      if (product.images && Array.isArray(product.images) && product.images.length) {
+        images = product.images;
+      } else if (product.image) {
+        images = [product.image];
+      } else {
+        images = ['logo.jpeg']; // fallback
+      }
+      let currentIdx = 0;
+      function getGalleryHtml(idx) {
+        return `
+          <div class="single-gallery">
+            <div style="position:relative;display:flex;align-items:center;justify-content:center;">
+              <button id="prev-img" style="position:absolute;left:-38px;top:50%;transform:translateY(-50%);background:#fff8f0;border:none;border-radius:50%;width:36px;height:36px;box-shadow:0 2px 8px #8B451322;cursor:pointer;font-size:1.5rem;color:#8B4513;z-index:2;${images.length<2?'display:none;':''}"><i class='fa fa-chevron-left'></i></button>
+              <img src="${images[idx]}" class="single-main-image" id="main-product-image" alt="${product.name}" style="transition:opacity 0.25s;cursor:zoom-in;">
+              <button id="next-img" style="position:absolute;right:-38px;top:50%;transform:translateY(-50%);background:#fff8f0;border:none;border-radius:50%;width:36px;height:36px;box-shadow:0 2px 8px #8B451322;cursor:pointer;font-size:1.5rem;color:#8B4513;z-index:2;${images.length<2?'display:none;':''}"><i class='fa fa-chevron-right'></i></button>
+            </div>
+            <div class="single-thumbnails">
+              ${images.map((img, i) => `<img src="${img}" class="${i===idx?'selected':''}" data-img-idx="${i}">`).join('')}
+            </div>
+          </div>
+        `;
+      }
+      // Variants
+      let variantsHtml = '';
+      if (product.variants && Array.isArray(product.variants) && product.variants.length) {
+        variantsHtml = `<div class="single-product-variants"><label>Options:</label>`;
+        product.variants.forEach((v, idx) => {
+          variantsHtml += `<span style="margin-right:1.2em;"><b>${v.name}:</b> ${v.value}</span>`;
+        });
+        variantsHtml += `</div>`;
+      }
+      // Reviews from Supabase
+      let reviewsHtml = '';
+      const { data: reviews, error: reviewError } = await supabaseClient
+        .from('reviews')
+        .select('*')
+        .eq('product_id', productId)
+        .order('created_at', { ascending: false });
+      if (reviewError) {
+        console.error('Supabase review error:', reviewError);
+      }
+      if (reviews && reviews.length) {
+        reviews.forEach(r => {
+          reviewsHtml += `<div class="review-item"><b>${r.reviewer}</b> <span style="color:#c97c2b;font-size:0.98em;">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span><br><span style="color:#6d5c4a;">${r.comment||''}</span></div>`;
+        });
+      } else {
+        reviewsHtml = '<span style="color:#aaa;">No reviews yet</span>';
+      }
+      // Review form (only clickable stars, no comment, no button)
+      reviewsHtml += `<form class="review-form" onsubmit="return false;" style="margin-top:0.7em;display:flex;gap:0.4em;flex-wrap:wrap;align-items:center;">
+        <div class="star-rating" style="display:flex;align-items:center;gap:0.1em;font-size:1.3em;cursor:pointer;">
+          <span data-star="1">☆</span><span data-star="2">☆</span><span data-star="3">☆</span><span data-star="4">☆</span><span data-star="5">☆</span>
+        </div>
+      </form>`;
+      // Main details
+      document.getElementById('single-product').innerHTML = `
+        ${getGalleryHtml(currentIdx)}
+        <div class="single-product-details">
+          <div class="single-product-title">${product.name}</div>
+          <div class="single-product-description">${product.description}</div>
+          <div class="single-product-price">${product.currency || 'TND'} ${Number(product.price).toFixed(2)}</div>
+          ${variantsHtml}
+          <button class="btn-admin single-add-to-cart" onclick="addToCartSupabase('${product.id}')" ${(product.inventory <= 0) ? 'disabled' : ''}>
+            ${(product.inventory > 0) ? 'Add to Cart' : 'Out of Stock'}
+          </button>
+          <div class="single-reviews">${reviewsHtml}</div>
+        </div>
+      `;
+      attachStarRating();
+      // Gallery logic
+      function updateGallery(idx, fade=true) {
+        currentIdx = idx;
+        const galleryDiv = document.querySelector('.single-gallery');
+        if (!galleryDiv) return;
+        if (fade) {
+          const mainImg = document.getElementById('main-product-image');
+          mainImg.style.opacity = 0.2;
+          setTimeout(() => {
+            galleryDiv.outerHTML = getGalleryHtml(idx);
+            attachGalleryEvents();
+          }, 120);
+        } else {
+          galleryDiv.outerHTML = getGalleryHtml(idx);
+          attachGalleryEvents();
+        }
+      }
+      function attachGalleryEvents() {
+        // Next/Prev
+        const prevBtn = document.getElementById('prev-img');
+        const nextBtn = document.getElementById('next-img');
+        if (prevBtn) prevBtn.onclick = () => updateGallery((currentIdx-1+images.length)%images.length);
+        if (nextBtn) nextBtn.onclick = () => updateGallery((currentIdx+1)%images.length);
+        // Thumbnails
+        document.querySelectorAll('.single-thumbnails img').forEach((thumb, idx) => {
+          thumb.addEventListener('click', function() {
+            updateGallery(idx);
+          });
+        });
+        // Zoom modal
+        const mainImg = document.getElementById('main-product-image');
+        if (mainImg) mainImg.onclick = () => showZoomModal(images[currentIdx]);
+      }
+      attachGalleryEvents();
+      // Keyboard navigation
+      document.addEventListener('keydown', function(e) {
+        if (document.getElementById('zoom-modal').style.display === 'flex') return;
+        if (e.key === 'ArrowLeft') updateGallery((currentIdx-1+images.length)%images.length);
+        if (e.key === 'ArrowRight') updateGallery((currentIdx+1)%images.length);
+      });
+      // Touch/swipe support
+      let touchStartX = null;
+      document.addEventListener('touchstart', function(e) {
+        if (!e.target.closest('.single-main-image')) return;
+        touchStartX = e.touches[0].clientX;
+      });
+      document.addEventListener('touchend', function(e) {
+        if (touchStartX === null) return;
+        let dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) {
+          if (dx > 0) updateGallery((currentIdx-1+images.length)%images.length);
+          else updateGallery((currentIdx+1)%images.length);
+        }
+        touchStartX = null;
+      });
+      // Zoom modal logic
+      function showZoomModal(src) {
+        const modal = document.getElementById('zoom-modal');
+        const img = document.getElementById('zoom-img');
+        img.src = src;
+        modal.style.display = 'flex';
+        setTimeout(()=>{modal.style.background='rgba(30,20,10,0.92)';},10);
+      }
+      document.getElementById('zoom-close').onclick = function() {
+        document.getElementById('zoom-modal').style.display = 'none';
+        document.getElementById('zoom-modal').style.background = 'rgba(30,20,10,0.85)';
+      };
+      document.getElementById('zoom-modal').onclick = function(e) {
+        if (e.target === this) this.style.display = 'none';
+      };
+    } catch (err) {
+      console.error('JS error:', err);
+      document.getElementById('single-product').innerHTML = '<div style="color:#e74c3c;font-size:1.3rem;text-align:center;">Error loading product details.</div>';
+    }
+  }
+  loadProductAndRender();
+
+  // Star rating UI logic (submit on click)
+  function attachStarRating() {
+    document.querySelectorAll('.star-rating').forEach(starDiv => {
+      const stars = starDiv.querySelectorAll('span[data-star]');
+      let current = 0;
+      stars.forEach((star, idx) => {
+        star.onclick = async function() {
+          current = idx + 1;
+          // Check login
+          const user = JSON.parse(sessionStorage.getItem('uima_user') || 'null');
+          if (!user) {
+            const back = encodeURIComponent(window.location.pathname + window.location.search);
+            window.location.href = `login.html?back=${back}`;
+            return;
+          }
+          // Submit review with just stars
+          const { error } = await supabaseClient.from('reviews').insert({ product_id: productId, reviewer: user.name, rating: current, comment: '' });
+          if (error) {
+            alert('Error submitting review: ' + error.message);
+            return;
+          }
+          // Re-render reviews
+          loadProductAndRender();
+        };
+        star.onmouseenter = function() {
+          stars.forEach((s, i) => { s.textContent = i <= idx ? '★' : '☆'; });
+        };
+        star.onmouseleave = function() {
+          stars.forEach((s, i) => { s.textContent = i < current ? '★' : '☆'; });
+        };
+      });
+    });
+  }
+  // Add login/account button to navbar
+  function renderNavbarLogin() {
+    const navLogin = document.getElementById('navbar-login');
+    const user = JSON.parse(sessionStorage.getItem('uima_user') || 'null');
+    const back = encodeURIComponent(window.location.pathname + window.location.search);
+    if (!user) {
+      navLogin.innerHTML = `<a href="login.html?back=${back}" class="nav-link nav-login-btn" style="margin-left:1.2em;padding:0.5em 1.2em;border-radius:7px;background:#8B4513;color:#fff;font-weight:600;text-decoration:none;transition:background 0.18s;">Login</a>`;
+    } else {
+      navLogin.innerHTML = `<a href="account.html" class="nav-link nav-login-btn" style="margin-left:1.2em;padding:0.5em 1.2em;border-radius:7px;background:#e7d3b7;color:#8B4513;font-weight:600;opacity:0.85;">${user.name.split(' ')[0]}</a>`;
+    }
+  }
+  renderNavbarLogin();
+  </script>
+</body>
+</html> 

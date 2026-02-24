@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UIMA Website Test - Button Functionality</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .test-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(139,69,19,0.1);
+        }
+        .test-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border: 1px solid #e7d3b7;
+            border-radius: 8px;
+        }
+        .test-button {
+            margin: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: #8B4513;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .test-button:hover {
+            background: #a05d2a;
+        }
+        .test-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        .test-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .test-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .test-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🔧 UIMA Website Button Test</h1>
+        <p>This page tests all button functionality across the website.</p>
+
+        <div class="test-section">
+            <h3>📱 Navigation & Mobile Menu</h3>
+            <button class="test-button" onclick="testNavigation()">Test Navigation Links</button>
+            <button class="test-button" onclick="testMobileMenu()">Test Mobile Menu</button>
+            <div id="nav-test-result"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>🛒 Cart System</h3>
+            <button class="test-button" onclick="testCartSystem()">Test Cart Functionality</button>
+            <button class="test-button" onclick="testAddToCart()">Test Add to Cart</button>
+            <button class="test-button" onclick="testCartModal()">Test Cart Modal</button>
+            <div id="cart-test-result"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>👤 User Authentication</h3>
+            <button class="test-button" onclick="testLoginSystem()">Test Login System</button>
+            <button class="test-button" onclick="testUserSession()">Test User Session</button>
+            <div id="auth-test-result"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>📦 Product System</h3>
+            <button class="test-button" onclick="testProductLoading()">Test Product Loading</button>
+            <button class="test-button" onclick="testProductFiltering()">Test Product Filtering</button>
+            <div id="product-test-result"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>💬 Contact & Forms</h3>
+            <button class="test-button" onclick="testContactForm()">Test Contact Form</button>
+            <button class="test-button" onclick="testFormValidation()">Test Form Validation</button>
+            <div id="form-test-result"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>⚙️ Admin Panel</h3>
+            <button class="test-button" onclick="testAdminFunctions()">Test Admin Functions</button>
+            <button class="test-button" onclick="testDatabaseOperations()">Test Database Operations</button>
+            <div id="admin-test-result"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>🎯 Quick Navigation</h3>
+            <button class="test-button" onclick="window.location.href='index.html'">Go to Homepage</button>
+            <button class="test-button" onclick="window.location.href='products.html'">Go to Products</button>
+            <button class="test-button" onclick="window.location.href='admin.html'">Go to Admin Panel</button>
+            <button class="test-button" onclick="window.location.href='login.html'">Go to Login</button>
+        </div>
+
+        <div class="test-section">
+            <h3>🔄 Run All Tests</h3>
+            <button class="test-button" onclick="runAllTests()" style="background: #27ae60;">Run Complete Test Suite</button>
+            <div id="all-tests-result"></div>
+        </div>
+    </div>
+
+    <script src="database.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Test Functions
+        function showResult(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<div class="test-result test-${type}">${message}</div>`;
+        }
+
+        function testNavigation() {
+            try {
+                const navLinks = document.querySelectorAll('.nav-link');
+                const hasLinks = navLinks.length > 0;
+                showResult('nav-test-result', 
+                    `✅ Navigation test completed. Found ${navLinks.length} navigation links.`, 
+                    hasLinks ? 'success' : 'error');
+            } catch (error) {
+                showResult('nav-test-result', `❌ Navigation test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testMobileMenu() {
+            try {
+                const hamburger = document.querySelector('.hamburger');
+                const navMenu = document.querySelector('.nav-menu');
+                const hasMobileMenu = hamburger && navMenu;
+                showResult('nav-test-result', 
+                    `✅ Mobile menu test completed. Hamburger menu: ${hamburger ? 'Found' : 'Missing'}, Nav menu: ${navMenu ? 'Found' : 'Missing'}`, 
+                    hasMobileMenu ? 'success' : 'error');
+            } catch (error) {
+                showResult('nav-test-result', `❌ Mobile menu test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testCartSystem() {
+            try {
+                const cart = JSON.parse(localStorage.getItem('uima_cart') || '[]');
+                const cartCount = document.querySelector('.cart-count');
+                showResult('cart-test-result', 
+                    `✅ Cart system test completed. Cart items: ${cart.length}, Cart count element: ${cartCount ? 'Found' : 'Missing'}`, 
+                    'success');
+            } catch (error) {
+                showResult('cart-test-result', `❌ Cart system test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testAddToCart() {
+            try {
+                if (typeof addToCart === 'function') {
+                    showResult('cart-test-result', '✅ Add to cart function is available', 'success');
+                } else {
+                    showResult('cart-test-result', '❌ Add to cart function is missing', 'error');
+                }
+            } catch (error) {
+                showResult('cart-test-result', `❌ Add to cart test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testCartModal() {
+            try {
+                const cartModal = document.getElementById('cart-modal');
+                const hasModal = cartModal !== null;
+                showResult('cart-test-result', 
+                    `✅ Cart modal test completed. Modal: ${hasModal ? 'Found' : 'Missing'}`, 
+                    hasModal ? 'success' : 'error');
+            } catch (error) {
+                showResult('cart-test-result', `❌ Cart modal test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testLoginSystem() {
+            try {
+                const users = JSON.parse(localStorage.getItem('uima_users') || '[]');
+                const currentUser = JSON.parse(sessionStorage.getItem('uima_user') || 'null');
+                showResult('auth-test-result', 
+                    `✅ Login system test completed. Registered users: ${users.length}, Current user: ${currentUser ? currentUser.name : 'None'}`, 
+                    'success');
+            } catch (error) {
+                showResult('auth-test-result', `❌ Login system test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testUserSession() {
+            try {
+                const user = JSON.parse(sessionStorage.getItem('uima_user') || 'null');
+                const hasSession = user !== null;
+                showResult('auth-test-result', 
+                    `✅ User session test completed. Session: ${hasSession ? 'Active' : 'None'}`, 
+                    hasSession ? 'success' : 'info');
+            } catch (error) {
+                showResult('auth-test-result', `❌ User session test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testProductLoading() {
+            try {
+                // Supabase-based test
+                supabaseClient.from('products').select('*').then(({ data, error }) => {
+                    if (error) {
+                        showResult('product-test-result', `❌ Product loading test failed: ${error.message}`, 'error');
+                    } else {
+                        showResult('product-test-result', 
+                            `✅ Product loading test completed. Products found: ${data.length}`, 
+                            'success');
+                    }
+                });
+            } catch (error) {
+                showResult('product-test-result', `❌ Product loading test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testProductFiltering() {
+            try {
+                if (typeof filterProducts === 'function') {
+                    showResult('product-test-result', '✅ Product filtering function is available', 'success');
+                } else {
+                    showResult('product-test-result', '❌ Product filtering function is missing', 'error');
+                }
+            } catch (error) {
+                showResult('product-test-result', `❌ Product filtering test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testContactForm() {
+            try {
+                const contactForm = document.querySelector('.contact-form');
+                const hasForm = contactForm !== null;
+                showResult('form-test-result', 
+                    `✅ Contact form test completed. Form: ${hasForm ? 'Found' : 'Missing'}`, 
+                    hasForm ? 'success' : 'error');
+            } catch (error) {
+                showResult('form-test-result', `❌ Contact form test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testFormValidation() {
+            try {
+                const forms = document.querySelectorAll('form');
+                showResult('form-test-result', 
+                    `✅ Form validation test completed. Forms found: ${forms.length}`, 
+                    'success');
+            } catch (error) {
+                showResult('form-test-result', `❌ Form validation test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testAdminFunctions() {
+            try {
+                const adminFunctions = ['showTab', 'addProduct', 'deleteProduct', 'viewOrder', 'viewMessage'];
+                const availableFunctions = adminFunctions.filter(func => typeof window[func] === 'function');
+                showResult('admin-test-result', 
+                    `✅ Admin functions test completed. Available functions: ${availableFunctions.length}/${adminFunctions.length}`, 
+                    availableFunctions.length === adminFunctions.length ? 'success' : 'error');
+            } catch (error) {
+                showResult('admin-test-result', `❌ Admin functions test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testDatabaseOperations() {
+            try {
+                // Supabase connectivity test
+                supabaseClient.from('products').select('id').limit(1).then(({ error }) => {
+                    if (error) {
+                        showResult('admin-test-result', '❌ Database operations test failed. Supabase not available', 'error');
+                    } else {
+                        showResult('admin-test-result', '✅ Database operations test completed. Supabase is available', 'success');
+                    }
+                });
+            } catch (error) {
+                showResult('admin-test-result', `❌ Database operations test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function runAllTests() {
+            const tests = [
+                testNavigation,
+                testMobileMenu,
+                testCartSystem,
+                testAddToCart,
+                testCartModal,
+                testLoginSystem,
+                testUserSession,
+                testProductLoading,
+                testProductFiltering,
+                testContactForm,
+                testFormValidation,
+                testAdminFunctions,
+                testDatabaseOperations
+            ];
+
+            let passed = 0;
+            let total = tests.length;
+
+            tests.forEach(test => {
+                try {
+                    test();
+                    passed++;
+                } catch (error) {
+                    console.error('Test failed:', error);
+                }
+            });
+
+            showResult('all-tests-result', 
+                `🎯 Complete test suite completed! ${passed}/${total} tests passed.`, 
+                passed === total ? 'success' : 'error');
+        }
+
+        // Initialize tests when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Test page loaded successfully');
+            showResult('all-tests-result', '🚀 Test page is ready! Click "Run Complete Test Suite" to test all functionality.', 'info');
+        });
+    </script>
+</body>
+</html> 

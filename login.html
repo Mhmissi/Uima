@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Sign Up - UIMA</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpeg">
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: #f8f5f1;
+      font-family: 'Inter', 'Playfair Display', serif;
+      min-height: 100vh;
+      color: #47392a;
+    }
+    .login-container {
+      max-width: 370px;
+      margin: 4.5rem auto 0 auto;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(139,69,19,0.07);
+      padding: 2.2rem 2rem 2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .login-logo {
+      width: 70px;
+      margin-bottom: 1.2rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px #8B451311;
+    }
+    .login-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #8B4513;
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.01em;
+    }
+    .login-form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+    .login-form input {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border-radius: 7px;
+      border: 1.2px solid #e7d3b7;
+      font-size: 1.05rem;
+      background: #faf7f3;
+      margin-bottom: 0.2rem;
+      color: #47392a;
+      transition: border 0.18s;
+    }
+    .login-form input:focus {
+      border: 1.2px solid #c97c2b;
+      outline: none;
+    }
+    .login-btn {
+      background: #8B4513;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.7em 0;
+      font-weight: 600;
+      font-size: 1.08em;
+      cursor: pointer;
+      box-shadow: 0 1.5px 6px #8B451322;
+      transition: background 0.18s, box-shadow 0.18s, transform 0.12s;
+    }
+    .login-btn:hover {
+      background: #a05d2a;
+      box-shadow: 0 2px 12px #8B451322;
+      transform: scale(1.01);
+    }
+    .login-switch {
+      margin-top: 1.1rem;
+      font-size: 1.01rem;
+      color: #6d5c4a;
+      text-align: center;
+    }
+    .login-switch a {
+      color: #8B4513;
+      text-decoration: underline;
+      cursor: pointer;
+      font-weight: 600;
+      margin-left: 0.3em;
+    }
+    .login-error {
+      color: #e74c3c;
+      font-size: 0.99em;
+      margin-bottom: 0.5em;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <img src="logo.jpeg" alt="UIMA Logo" class="login-logo">
+    <div class="login-title" id="login-title">Sign In</div>
+    <form class="login-form" id="login-form">
+      <input type="text" id="name" placeholder="Your name" style="display:none;">
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <input type="text" id="address" placeholder="Address" style="display:none;">
+      <input type="tel" id="phone" placeholder="Phone number" style="display:none;">
+      <div class="login-error" id="login-error"></div>
+      <button type="submit" class="login-btn" id="login-btn">Sign In</button>
+    </form>
+    <div class="login-switch" id="login-switch">
+      Don't have an account?
+      <a id="switch-to-signup">Sign up</a>
+    </div>
+  </div>
+  <script>
+    // Simple user storage in localStorage (for demo only)
+    function getUsers() {
+      return JSON.parse(localStorage.getItem('uima_users') || '[]');
+    }
+    function saveUser(user) {
+      const users = getUsers();
+      users.push(user);
+      localStorage.setItem('uima_users', JSON.stringify(users));
+    }
+    function findUser(email) {
+      return getUsers().find(u => u.email === email);
+    }
+    function setSession(user) {
+      sessionStorage.setItem('uima_user', JSON.stringify(user));
+    }
+    function getSession() {
+      return JSON.parse(sessionStorage.getItem('uima_user') || 'null');
+    }
+    // Switch between login/signup
+    const loginTitle = document.getElementById('login-title');
+    const loginForm = document.getElementById('login-form');
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const loginBtn = document.getElementById('login-btn');
+    const loginSwitch = document.getElementById('login-switch');
+    const switchToSignup = document.getElementById('switch-to-signup');
+    const loginError = document.getElementById('login-error');
+    let isSignup = false;
+    switchToSignup.onclick = function() {
+      isSignup = true;
+      loginTitle.textContent = 'Sign Up';
+      nameInput.style.display = '';
+      document.getElementById('address').style.display = '';
+      document.getElementById('phone').style.display = '';
+      loginBtn.textContent = 'Sign Up';
+      loginSwitch.innerHTML = 'Already have an account? <a id="switch-to-login">Sign in</a>';
+      document.getElementById('switch-to-login').onclick = function() {
+        isSignup = false;
+        loginTitle.textContent = 'Sign In';
+        nameInput.style.display = 'none';
+        document.getElementById('address').style.display = 'none';
+        document.getElementById('phone').style.display = 'none';
+        loginBtn.textContent = 'Sign In';
+        loginSwitch.innerHTML = 'Don\'t have an account? <a id="switch-to-signup">Sign up</a>';
+        document.getElementById('switch-to-signup').onclick = switchToSignup.onclick;
+        loginError.textContent = '';
+      };
+      loginError.textContent = '';
+    };
+    loginForm.onsubmit = function(e) {
+      e.preventDefault();
+      loginError.textContent = '';
+      const email = emailInput.value.trim().toLowerCase();
+      const password = passwordInput.value;
+      if (isSignup) {
+        const name = nameInput.value.trim();
+        const address = document.getElementById('address').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        if (!name) { loginError.textContent = 'Please enter your name.'; return; }
+        if (!address) { loginError.textContent = 'Please enter your address.'; return; }
+        if (!phone.match(/^\+?[0-9\-\s]{7,}$/)) { loginError.textContent = 'Please enter a valid phone number.'; return; }
+        if (findUser(email)) { loginError.textContent = 'Email already registered.'; return; }
+        const user = { name, email, password, address, phone };
+        saveUser(user);
+        setSession(user);
+        redirectBack();
+      } else {
+        const user = findUser(email);
+        if (!user || user.password !== password) {
+          loginError.textContent = 'Invalid email or password.';
+          return;
+        }
+        setSession(user);
+        redirectBack();
+      }
+    };
+    function redirectBack() {
+      // Go back to previous page or products.html
+      const params = new URLSearchParams(window.location.search);
+      const back = params.get('back');
+      window.location.href = back ? decodeURIComponent(back) : 'products.html';
+    }
+  </script>
+</body>
+</html> 

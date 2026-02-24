@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UIMA Admin Panel</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .admin-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--light-wood);
+        }
+        
+        .admin-tab {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .admin-tab.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+        
+        .admin-content {
+            display: none;
+        }
+        
+        .admin-content.active {
+            display: block;
+        }
+        
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        .admin-table th,
+        .admin-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--light-wood);
+        }
+        
+        .admin-table th {
+            background: var(--cream);
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .admin-form {
+            background: var(--cream);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--light-wood);
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .btn-admin {
+            background: var(--gradient);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-admin:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.3);
+        }
+        
+        .btn-danger {
+            background: #f44336;
+        }
+        
+        .btn-edit {
+            background: #2196F3;
+            margin-right: 0.5rem;
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .stat-label {
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+
+        .admin-login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: #f8f5f2;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 9999;
+        }
+        .admin-login-container .admin-form {
+            max-width: 350px;
+            width: 100%;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(139,69,19,0.12);
+            padding: 2rem 2.5rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Add this at the top of the <body> -->
+    <div id="admin-login" class="admin-login-container">
+        <form id="admin-login-form" class="admin-form" autocomplete="off">
+            <h2>Admin Login</h2>
+            <div class="form-group">
+                <label for="admin-password">Password</label>
+                <input type="password" id="admin-password" name="admin-password" required autocomplete="off">
+            </div>
+            <button type="submit" class="btn-admin">Login</button>
+            <div id="login-error" style="color: #f44336; margin-top: 1rem; display: none;"></div>
+        </form>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="logo.jpeg" alt="UIMA Logo" class="logo-image">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="products.html" class="nav-link">Products</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="admin.html" class="nav-link active">Admin</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Add Logout button to the top right of the admin panel -->
+    <div id="admin-logout-bar" style="position: absolute; top: 20px; right: 40px; z-index: 1000;">
+        <button class="btn-admin" onclick="adminLogout()">Logout</button>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1>UIMA Admin Panel</h1>
+            <p>Manage your products, orders, and website content</p>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="total-products">0</div>
+                <div class="stat-label">Total Products</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="total-orders">0</div>
+                <div class="stat-label">Total Orders</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="total-messages">0</div>
+                <div class="stat-label">Contact Messages</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="total-revenue">0 TND</div>
+                <div class="stat-label">Total Revenue</div>
+            </div>
+        </div>
+
+        <!-- Admin Tabs -->
+        <div class="admin-tabs">
+            <button class="admin-tab active" onclick="showTab('products')">Products</button>
+            <button class="admin-tab" onclick="showTab('orders')">Orders</button>
+            <button class="admin-tab" onclick="showTab('messages')">Messages</button>
+            <button class="admin-tab" onclick="showTab('reviews')">Reviews</button>
+            <button class="admin-tab" onclick="showTab('settings')">Settings</button>
+        </div>
+
+        <!-- Products Tab -->
+        <div id="products" class="admin-content active">
+            <div style="margin-bottom: 1rem;">
+                <button class="btn-admin" onclick="exportProductsCSV()">Export Products (CSV)</button>
+                <button class="btn-admin" onclick="importProductsCSV()">Import Products (CSV)</button>
+            </div>
+
+            <div class="admin-form">
+                <h3>Add New Product</h3>
+                <form id="product-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Product Name</label>
+                            <input type="text" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select name="category" required>
+                                <option value="woodcraft">Woodcraft</option>
+                                <option value="natural">Natural Products</option>
+                                <option value="traditional">Traditional</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea name="description" rows="3" required></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Price (TND)</label>
+                            <input type="number" name="price" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Stock</label>
+                            <input type="number" name="stock" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Images</label>
+                        <input type="file" name="imageFiles" accept="image/*" multiple>
+                        <input type="hidden" name="images">
+                        <div id="add-images-preview" style="display:flex;gap:8px;margin-top:10px;"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Variants (optional)</label>
+                        <div id="add-variants-list"></div>
+                        <button type="button" class="btn-admin" onclick="addVariantRow('add')">Add Variant</button>
+                    </div>
+                    <button type="submit" class="btn-admin">Add Product</button>
+                </form>
+            </div>
+
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="products-table">
+                    <!-- Products will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Orders Tab -->
+        <div id="orders" class="admin-content">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="orders-table">
+                    <!-- Orders will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Messages Tab -->
+        <div id="messages" class="admin-content">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Subject</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="messages-table">
+                    <!-- Messages will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Reviews Tab -->
+        <div id="reviews" class="admin-content">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Product</th>
+                        <th>Reviewer</th>
+                        <th>Rating</th>
+                        <th>Comment</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="reviews-table">
+                    <!-- Reviews will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="settings" class="admin-content">
+            <div class="admin-form">
+                <h3>Website Settings</h3>
+                <form id="settings-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Contact Email</label>
+                            <input type="email" name="contact_email" value="hmissihmissi350@gmail.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Contact Phone</label>
+                            <input type="text" name="contact_phone" value="+216 92 260 837">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <input type="text" name="address" value="Aindrahem, Tunisia">
+                    </div>
+                    <button type="submit" class="btn-admin">Save Settings</button>
+                </form>
+            </div>
+
+            <div class="admin-form">
+                <h3>Export/Import Database</h3>
+                <button onclick="exportDatabase()" class="btn-admin">Export Database</button>
+                <button onclick="importDatabase()" class="btn-admin">Import Database</button>
+            </div>
+
+            <div class="admin-form">
+                <h3>Change Admin Password</h3>
+                <form id="change-password-form">
+                    <div class="form-group">
+                        <label>Current Password</label>
+                        <input type="password" name="current" required>
+                    </div>
+                    <div class="form-group">
+                        <label>New Password</label>
+                        <input type="password" name="new" required>
+                    </div>
+                    <button type="submit" class="btn-admin">Change Password</button>
+                    <div id="password-change-msg" style="margin-top: 1rem;"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add modals for editing products and viewing orders just before </body> -->
+    <div id="edit-product-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeEditProductModal()">&times;</span>
+            <h3>Edit Product</h3>
+            <form id="edit-product-form">
+                <input type="hidden" name="id">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select name="category" required>
+                        <option value="woodcraft">Woodcraft</option>
+                        <option value="natural">Natural Products</option>
+                        <option value="traditional">Traditional</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="description" rows="3" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Price (TND)</label>
+                        <input type="number" name="price" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Stock</label>
+                        <input type="number" name="stock" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Images</label>
+                    <input type="file" name="imageFiles" accept="image/*" multiple>
+                    <input type="hidden" name="images">
+                    <div id="edit-images-preview" style="display:flex;gap:8px;margin-top:10px;"></div>
+                </div>
+                <div class="form-group">
+                    <label>Variants (optional)</label>
+                    <div id="edit-variants-list"></div>
+                    <button type="button" class="btn-admin" onclick="addVariantRow('edit')">Add Variant</button>
+                </div>
+                <button type="submit" class="btn-admin">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="view-order-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeViewOrderModal()">&times;</span>
+            <h3>Order Details</h3>
+            <div id="order-details"></div>
+        </div>
+    </div>
+
+    <div id="view-message-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeViewMessageModal()">&times;</span>
+            <h3>Message Details</h3>
+            <div id="message-details"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.7/dist/umd/supabase.min.js"></script>
+    <script src="database.js"></script>
+    <script>
+        // Admin Panel JavaScript
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.admin-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+
+            // Load tab data
+            loadTabData(tabName);
+        }
+
+        function loadTabData(tabName) {
+            switch(tabName) {
+                case 'products':
+                    loadProducts();
+                    break;
+                case 'orders':
+                    loadOrders();
+                    break;
+                case 'messages':
+                    loadMessages();
+                    break;
+                case 'settings':
+                    loadSettings();
+                    break;
+                case 'reviews':
+                    loadReviews();
+                    break;
+            }
+        }
+
+        // Use the same Supabase client as in script.js
+        const SUPABASE_URL = 'https://idchrojnxsfddvbpmrbd.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlkY2hyb2pueHNmZGR2YnBtcmJkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTEzNDQ0OTMsImV4cCI6MjA2NjkyMDQ5M30.lFPPPWlMqoF2uTlwZnHnGFNsbw2kZRKYEY4vryK3Q5o';
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        let products = [];
+
+        async function loadProducts() {
+            const { data: products, error } = await supabaseClient.from('products').select('*').order('created_at', { ascending: false });
+            const tbody = document.getElementById('products-table');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            if (!products || !products.length) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#aaa;">No products yet.</td></tr>';
+                return;
+            }
+            products.forEach(product => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${product.id}</td>
+                    <td>${product.name}</td>
+                    <td>${product.category}</td>
+                    <td>${product.price}</td>
+                    <td>${product.inventory}</td>
+                    <td><img src="${product.image_url || 'logo.jpeg'}" style="max-width:60px;max-height:60px;"></td>
+                    <td>${product.created_at ? new Date(product.created_at).toLocaleDateString() : ''}</td>
+                    <td>
+                        <button class="btn-admin btn-edit" onclick="editProduct('${product.id}')">Edit</button>
+                        <button class="btn-admin btn-danger" onclick="deleteProduct('${product.id}')">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        async function addProduct(product) {
+            const { error } = await supabaseClient.from('products').insert([product]);
+            if (error) alert('Error adding product: ' + error.message);
+            await loadProducts();
+            updateStats && updateStats();
+        }
+
+        async function updateProduct(product) {
+            const { error } = await supabaseClient.from('products').update(product).eq('id', product.id);
+            if (error) alert('Error updating product: ' + error.message);
+            await loadProducts();
+            updateStats && updateStats();
+        }
+
+        async function removeProduct(id) {
+            const { error } = await supabaseClient.from('products').delete().eq('id', id);
+            if (error) alert('Error deleting product: ' + error.message);
+            await loadProducts();
+            updateStats && updateStats();
+        }
+
+        async function editProduct(id) {
+            const { data: product, error } = await supabaseClient.from('products').select('*').eq('id', id).single();
+            if (error || !product) return;
+            const modal = document.getElementById('edit-product-modal');
+            const form = document.getElementById('edit-product-form');
+            form.id.value = product.id;
+            form.name.value = product.name;
+            form.category.value = product.category;
+            form.description.value = product.description;
+            form.price.value = product.price;
+            form.stock.value = product.inventory;
+            const editImagePreview = document.getElementById('edit-images-preview');
+            editImagePreview.innerHTML = product.image_url ? `<img src="${product.image_url}" style="max-width:80px;max-height:80px;">` : '';
+            modal.style.display = 'block';
+        }
+
+        async function deleteProduct(id) {
+            if (confirm('Are you sure you want to delete this product?')) {
+                await removeProduct(id);
+            }
+        }
+
+        function loadOrders() {
+            const orders = window.UIMADatabase.data?.orders || [];
+            const ordersTable = document.getElementById('orders-table');
+            if (!ordersTable) return;
+            ordersTable.innerHTML = '';
+            if (!orders.length) {
+                ordersTable.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#aaa;">No orders yet.</td></tr>';
+                return;
+            }
+            orders.forEach(order => {
+                ordersTable.innerHTML += `
+                    <tr>
+                        <td>${order.id}</td>
+                        <td>${order.customer_name}<br><span style='color:#888;font-size:0.95em;'>${order.customer_email || ''}</span></td>
+                        <td>${order.customer_address || ''}<br>${order.customer_phone || ''}</td>
+                        <td>${order.items.map(i => `${i.name} x${i.quantity}`).join('<br>')}</td>
+                        <td>${order.currency || 'TND'} ${order.total}</td>
+                        <td>
+                          <select onchange="updateOrderStatus(${order.id}, this.value)">
+                            ${['Pending','Processing','Shipped','Completed','Cancelled'].map(s => `<option value='${s}' ${order.status===s?'selected':''}>${s}</option>`).join('')}
+                          </select>
+                        </td>
+                        <td>${new Date(order.created_at).toLocaleString()}</td>
+                        <td><button onclick="viewOrder(${order.id})">View</button></td>
+                    </tr>
+                `;
+            });
+        }
+
+        async function loadMessages() {
+            const { data: messages, error } = await supabaseClient.from('messages').select('*').order('created_at', { ascending: false });
+            const tbody = document.getElementById('messages-table');
+            tbody.innerHTML = '';
+            if (!messages || !messages.length) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#aaa;">No messages yet.</td></tr>';
+                return;
+            }
+            messages.forEach(message => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${message.id}</td>
+                    <td>${message.name}</td>
+                    <td>${message.email}</td>
+                    <td>${message.subject}</td>
+                    <td><span class="status-badge ${message.status === 'read' ? 'status-completed' : 'status-pending'}">${message.status}</span></td>
+                    <td>${new Date(message.created_at).toLocaleDateString()}</td>
+                    <td>
+                        <button class="btn-admin btn-edit" onclick="viewMessage('${message.id}')">View</button>
+                        <button class="btn-admin btn-danger" onclick="deleteMessage('${message.id}')">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        async function loadSettings() {
+            const { data: settings, error } = await supabaseClient.from('settings').select('*').limit(1).single();
+            if (error || !settings) return;
+            document.querySelector('input[name="contact_email"]').value = settings.contact_email || '';
+            document.querySelector('input[name="contact_phone"]').value = settings.contact_phone || '';
+            document.querySelector('input[name="address"]').value = settings.address || '';
+            // Store settings id for update
+            document.getElementById('settings-form').dataset.settingsId = settings.id;
+        }
+
+        function updateStats() {
+            const products = window.UIMADatabase.getProducts();
+            const orders = window.UIMADatabase.data?.orders || [];
+            const messages = window.UIMADatabase.data?.contact_messages || [];
+            
+            let totalRevenue = 0;
+            orders.forEach(order => {
+                if (order.status === 'Completed') {
+                    totalRevenue += order.total || 0;
+                }
+            });
+
+            document.getElementById('total-products').textContent = products.length;
+            document.getElementById('total-orders').textContent = orders.length;
+            document.getElementById('total-messages').textContent = messages.length;
+            document.getElementById('total-revenue').textContent = `${totalRevenue.toFixed(2)} TND`;
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            const productForm = document.getElementById('product-form');
+            if (productForm) {
+                productForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    let imageUrl = '';
+                    const formData = new FormData(this);
+                    const imageFiles = this.querySelector('input[name="imageFiles"]').files;
+                    if (imageFiles && imageFiles.length > 0) {
+                        const file = imageFiles[0];
+                        const fileExt = file.name.split('.').pop();
+                        const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${fileExt}`;
+                        const { data, error: uploadError } = await supabaseClient.storage.from('product-images').upload(fileName, file, { upsert: true });
+                        if (uploadError) {
+                            alert('Error uploading image: ' + uploadError.message);
+                            return;
+                        }
+                        // Get public URL
+                        const { data: publicUrlData } = supabaseClient.storage.from('product-images').getPublicUrl(fileName);
+                        imageUrl = publicUrlData.publicUrl;
+                    }
+                    const newProduct = {
+                        name: formData.get('name'),
+                        description: formData.get('description'),
+                        price: parseFloat(formData.get('price')),
+                        category: formData.get('category'),
+                        inventory: parseInt(formData.get('stock')),
+                        image_url: imageUrl,
+                        variants: [],
+                        created_at: new Date().toISOString()
+                    };
+                    const { error } = await supabaseClient.from('products').insert([newProduct]);
+                    if (error) {
+                        alert('Error adding product: ' + error.message);
+                        return;
+                    }
+                    this.reset();
+                    loadProducts();
+                    updateStats && updateStats();
+                });
+            }
+        });
+
+        const settingsForm = document.getElementById('settings-form');
+        if (settingsForm) {
+            settingsForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const formData = new FormData(this);
+                const id = this.dataset.settingsId;
+                const updated = {
+                    contact_email: formData.get('contact_email'),
+                    contact_phone: formData.get('contact_phone'),
+                    address: formData.get('address')
+                };
+                const { error } = await supabaseClient.from('settings').update(updated).eq('id', id);
+                if (error) {
+                    alert('Error updating settings: ' + error.message);
+                } else {
+                    alert('Settings updated successfully!');
+                }
+            });
+        }
+
+        function exportDatabase() {
+            const data = window.UIMADatabase.exportDatabase();
+            const blob = new Blob([data], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'uima_database.json';
+            a.click();
+        }
+
+        function importDatabase() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const success = window.UIMADatabase.importDatabase(e.target.result);
+                    if (success) {
+                        alert('Database imported successfully!');
+                        location.reload();
+                    } else {
+                        alert('Error importing database');
+                    }
+                };
+                reader.readAsText(file);
+            };
+            input.click();
+        }
+
+        // Initialize admin panel
+        document.addEventListener('DOMContentLoaded', async function() {
+            await window.UIMADatabase.waitForReady();
+            updateStats();
+            loadProducts();
+        });
+
+        // Secure admin login logic
+        const ADMIN_PASSWORD = 'UIMA2024!'; // Change this to your secure password
+        const loginContainer = document.getElementById('admin-login');
+        const dashboardContainer = document.querySelector('.admin-container');
+        const loginForm = document.getElementById('admin-login-form');
+        const loginError = document.getElementById('login-error');
+
+        function showDashboard() {
+            if (loginContainer) loginContainer.style.display = 'none';
+            if (dashboardContainer) dashboardContainer.style.display = 'block';
+        }
+        function hideDashboard() {
+            if (loginContainer) loginContainer.style.display = 'flex';
+            if (dashboardContainer) dashboardContainer.style.display = 'none';
+        }
+
+        // Check login state on page load
+        if (sessionStorage.getItem('admin_logged_in') === 'true') {
+            showDashboard();
+        } else {
+            hideDashboard();
+        }
+
+        if (loginForm) {
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const password = document.getElementById('admin-password').value;
+                if (password === ADMIN_PASSWORD) {
+                    sessionStorage.setItem('admin_logged_in', 'true');
+                    showDashboard();
+                } else {
+                    loginError.textContent = 'Incorrect password. Please try again.';
+                    loginError.style.display = 'block';
+                }
+            });
+        }
+
+        // --- Order Management ---
+        async function updateOrderStatus(orderId, status) {
+            const { error } = await supabaseClient.from('orders').update({ status }).eq('id', orderId);
+            if (error) alert('Error updating order status: ' + error.message);
+            await loadOrders();
+        }
+
+        async function viewOrder(id) {
+            const { data: order, error } = await supabaseClient.from('orders').select('*').eq('id', id).single();
+            if (error || !order) return;
+            const modal = document.getElementById('view-order-modal');
+            const details = document.getElementById('order-details');
+            details.innerHTML = `
+                <p><b>Order ID:</b> ${order.id}</p>
+                <p><b>Customer:</b> ${order.customer_name} (${order.customer_email}, ${order.customer_phone})</p>
+                <p><b>Status:</b> ${order.status}</p>
+                <p><b>Date:</b> ${new Date(order.created_at).toLocaleString()}</p>
+                <h4>Items:</h4>
+                <ul>
+                    ${order.items.map(item => `<li>${item.name} x${item.quantity} - ${order.currency || 'TND'} ${item.price}</li>`).join('')}
+                </ul>
+                <p><b>Total:</b> ${order.currency || 'TND'} ${order.total}</p>
+            `;
+            modal.style.display = 'block';
+        }
+
+        // --- Message Management ---
+        async function viewMessage(id) {
+            const { data: message, error } = await supabaseClient.from('messages').select('*').eq('id', id).single();
+            if (error || !message) return;
+            const modal = document.getElementById('view-message-modal');
+            const details = document.getElementById('message-details');
+            details.innerHTML = `
+                <p><b>ID:</b> ${message.id}</p>
+                <p><b>Name:</b> ${message.name}</p>
+                <p><b>Email:</b> <a href="mailto:${message.email}">${message.email}</a></p>
+                <p><b>Subject:</b> ${message.subject}</p>
+                <p><b>Date:</b> ${new Date(message.created_at).toLocaleString()}</p>
+                <p><b>Status:</b> <span class="status-badge ${message.status === 'read' ? 'status-completed' : 'status-pending'}">${message.status}</span></p>
+                <hr>
+                <p style="white-space:pre-line;"><b>Message:</b><br>${message.message || ''}</p>
+            `;
+            modal.style.display = 'block';
+            if (message.status !== 'read') {
+                await supabaseClient.from('messages').update({ status: 'read' }).eq('id', id);
+                loadMessages();
+                updateStats && updateStats();
+            }
+        }
+
+        async function deleteMessage(id) {
+            if (confirm('Are you sure you want to delete this message?')) {
+                const { error } = await supabaseClient.from('messages').delete().eq('id', id);
+                if (error) {
+                    alert('Error deleting message: ' + error.message);
+                    return;
+                }
+                loadMessages();
+                updateStats && updateStats();
+            }
+        }
+
+        // --- Stats ---
+        async function updateStats() {
+            const { data: products } = await supabaseClient.from('products').select('*');
+            const { data: orders } = await supabaseClient.from('orders').select('*');
+            const { data: messages } = await supabaseClient.from('messages').select('*');
+            let totalRevenue = 0;
+            if (orders) {
+                orders.forEach(order => {
+                    if (order.status === 'Completed') {
+                        totalRevenue += order.total || 0;
+                    }
+                });
+            }
+            document.getElementById('total-products').textContent = products ? products.length : 0;
+            document.getElementById('total-orders').textContent = orders ? orders.length : 0;
+            document.getElementById('total-messages').textContent = messages ? messages.length : 0;
+            document.getElementById('total-revenue').textContent = `${totalRevenue.toFixed(2)} TND`;
+        }
+
+        // --- CSV Export/Import (DISABLED: legacy) ---
+        // function exportDatabase() { ... }
+        // function importDatabase() { ... }
+
+        // --- Variant Management ---
+        function addVariantRow(mode, variant = {name:'', value:''}) {
+            const list = document.getElementById(mode === 'add' ? 'add-variants-list' : 'edit-variants-list');
+            const row = document.createElement('div');
+            row.className = 'variant-row';
+            row.innerHTML = `
+                <input type="text" class="variant-name" placeholder="Type (e.g. Size)" value="${variant.name || ''}" style="width: 100px; margin-right: 8px;">
+                <input type="text" class="variant-value" placeholder="Value (e.g. Large)" value="${variant.value || ''}" style="width: 120px; margin-right: 8px;">
+                <button type="button" class="btn-admin btn-danger" onclick="this.parentNode.remove()">Remove</button>
+            `;
+            list.appendChild(row);
+        }
+
+        function getVariantsFromList(listId) {
+            const rows = document.querySelectorAll(`#${listId} .variant-row`);
+            return Array.from(rows).map(row => ({
+                name: row.querySelector('.variant-name').value,
+                value: row.querySelector('.variant-value').value
+            })).filter(v => v.name && v.value);
+        }
+
+        // --- Export Products as CSV ---
+        function exportProductsCSV() {
+            const products = window.UIMADatabase.getProducts();
+            if (!products.length) return alert('No products to export!');
+            const headers = [
+                'id','name','description','price','category','stock','in_stock','currency','images','variants'
+            ];
+            const rows = products.map(p => [
+                p.id,
+                p.name,
+                p.description,
+                p.price,
+                p.category,
+                p.stock,
+                p.in_stock,
+                p.currency,
+                JSON.stringify(p.images || []),
+                JSON.stringify(p.variants || [])
+            ]);
+            let csv = headers.join(',') + '\n';
+            rows.forEach(row => {
+                csv += row.map(val => '"' + String(val).replace(/"/g, '""') + '"').join(',') + '\n';
+            });
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'products.csv';
+            a.click();
+        }
+
+        // --- Import Products from CSV ---
+        function importProductsCSV() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.csv';
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    const text = evt.target.result;
+                    const lines = text.split(/\r?\n/).filter(Boolean);
+                    if (!lines.length) return alert('CSV is empty!');
+                    const headers = lines[0].split(',').map(h => h.replace(/"/g, ''));
+                    const products = lines.slice(1).map(line => {
+                        const cols = line.match(/("[^"]*"|[^,]+)/g).map(c => c.replace(/^"|"$/g, '').replace(/""/g, '"'));
+                        const obj = {};
+                        headers.forEach((h, i) => {
+                            if (h === 'images' || h === 'variants') {
+                                try { obj[h] = JSON.parse(cols[i] || '[]'); } catch { obj[h] = []; }
+                            } else if (h === 'price' || h === 'stock' || h === 'id') {
+                                obj[h] = Number(cols[i]);
+                            } else if (h === 'in_stock') {
+                                obj[h] = cols[i] === 'true';
+                            } else {
+                                obj[h] = cols[i];
+                            }
+                        });
+                        return obj;
+                    });
+                    // Replace all products
+                    window.UIMADatabase.data.products = products;
+                    window.UIMADatabase.saveToLocalStorage();
+                    loadProducts();
+                    updateStats();
+                    alert('Products imported successfully!');
+                };
+                reader.readAsText(file);
+            };
+            input.click();
+        }
+
+        // --- Admin Password Management ---
+        function getAdminPassword() {
+            return localStorage.getItem('uima_admin_password') || 'UIMA2024!';
+        }
+        function setAdminPassword(pw) {
+            localStorage.setItem('uima_admin_password', pw);
+        }
+        // Change password form
+        const changePwForm = document.getElementById('change-password-form');
+        if (changePwForm) {
+            changePwForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const current = this.current.value;
+                const newpw = this.new.value;
+                const msg = document.getElementById('password-change-msg');
+                if (current !== getAdminPassword()) {
+                    msg.textContent = 'Current password is incorrect.';
+                    msg.style.color = '#e74c3c';
+                    return;
+                }
+                setAdminPassword(newpw);
+                msg.textContent = 'Password changed successfully!';
+                msg.style.color = '#27ae60';
+                this.reset();
+            });
+        }
+        // --- Admin Logout ---
+        function adminLogout() {
+            sessionStorage.removeItem('admin_logged_in');
+            window.location.reload();
+        }
+
+        // Ensure this function is present and correct
+        function closeViewMessageModal() {
+            document.getElementById('view-message-modal').style.display = 'none';
+        }
+        // Add a fallback event listener for robustness
+        // (in case the onclick attribute is not working)
+        document.addEventListener('DOMContentLoaded', function() {
+            var closeBtn = document.querySelector('#view-message-modal .close');
+            if (closeBtn) {
+                closeBtn.onclick = closeViewMessageModal;
+            }
+        });
+    </script>
+</body>
+</html> 

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="about.title">About Us - UIMA Artisan Woodcraft & Natural Products</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="logo.jpeg" alt="UIMA Logo" class="logo-image">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link" data-translate="nav.home">Home</a></li>
+                <li><a href="products.html" class="nav-link" data-translate="nav.products">Products</a></li>
+                <li><a href="about.html" class="nav-link active" data-translate="nav.about">About</a></li>
+                <li><a href="contact.html" class="nav-link" data-translate="nav.contact">Contact</a></li>
+                <li><a href="#cart" class="nav-link cart-icon"><i class="fas fa-shopping-bag"></i><span class="cart-count">0</span></a></li>
+            </ul>
+            <div class="navbar-login" id="navbar-login"></div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title" data-translate="about.story">Our Story</h1>
+            <p class="page-subtitle" data-translate="about.subtitle">The heritage and craftsmanship behind UIMA</p>
+        </div>
+    </section>
+
+    <!-- Add loading spinner before about content loads -->
+    <div id="about-loading-spinner" class="loading-spinner" style="display:none;"></div>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title" data-translate="about.heritage">Our Heritage</h2>
+                    <p data-translate="about.heritage.p1">UIMA represents the finest tradition of Tunisian craftsmanship, bringing you authentic woodcraft and natural products from the beautiful region of Aindrahem. Each piece tells a story of heritage, skill, and dedication to preserving traditional techniques while embracing modern elegance.</p>
+                    <p data-translate="about.heritage.p2">Our artisans work with locally sourced materials, creating pieces that are not only beautiful but also sustainable and meaningful. From hand-carved wooden items to natural products, every creation reflects the rich cultural heritage of Tunisia.</p>
+                    <p data-translate="about.heritage.p3">Founded in the heart of Aindrahem, our workshop has been a center of traditional craftsmanship for generations. We take pride in maintaining the highest standards of quality while supporting local artisans and preserving their invaluable skills.</p>
+                </div>
+                <div class="about-image">
+                    <img src="Midjourney-2025-06-28-06_03_22.png" alt="UIMA Craftsmanship">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="about-stats">
+                <div class="stat">
+                    <h3>50+</h3>
+                    <p data-translate="about.stats.tradition">Years of Tradition</p>
+                </div>
+                <div class="stat">
+                    <h3>100%</h3>
+                    <p data-translate="about.stats.handcrafted">Handcrafted</p>
+                </div>
+                <div class="stat">
+                    <h3 data-translate="about.stats.local">Local</h3>
+                    <p data-translate="about.stats.materials">Materials</p>
+                </div>
+                <div class="stat">
+                    <h3>25+</h3>
+                    <p data-translate="about.stats.families">Artisan Families</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+        <div class="container">
+            <h2 class="section-title" data-translate="about.values">Our Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 data-translate="about.values.sustainability">Sustainability</h3>
+                    <p data-translate="about.values.sustainability.desc">We use only locally sourced, sustainable materials and eco-friendly production methods to minimize our environmental impact.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-hands"></i>
+                    </div>
+                    <h3 data-translate="about.values.craftsmanship">Traditional Craftsmanship</h3>
+                    <p data-translate="about.values.craftsmanship.desc">Every piece is handcrafted using traditional techniques passed down through generations of skilled artisans.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 data-translate="about.values.community">Community Support</h3>
+                    <p data-translate="about.values.community.desc">We support local artisan families and contribute to the preservation of traditional Tunisian crafts.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 data-translate="about.values.quality">Quality Excellence</h3>
+                    <p data-translate="about.values.quality.desc">Each product undergoes rigorous quality control to ensure it meets our high standards of excellence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+        <div class="container">
+            <h2 class="section-title" data-translate="about.process">Our Process</h2>
+            <div class="process-grid">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3 data-translate="about.process.selection">Material Selection</h3>
+                    <p data-translate="about.process.selection.desc">We carefully select the finest local woods and natural materials from sustainable sources.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3 data-translate="about.process.crafting">Traditional Crafting</h3>
+                    <p data-translate="about.process.crafting.desc">Skilled artisans use traditional tools and techniques to shape and carve each piece by hand.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3 data-translate="about.process.quality">Quality Control</h3>
+                    <p data-translate="about.process.quality.desc">Every finished product is inspected to ensure it meets our exacting quality standards.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3 data-translate="about.process.packaging">Careful Packaging</h3>
+                    <p data-translate="about.process.packaging.desc">Products are carefully packaged to preserve their beauty during shipping to your home.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>UIMA</h3>
+                    <p data-translate="footer.description">Artisan woodcraft and natural products from the heart of Tunisia.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.quickLinks">Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html" data-translate="nav.home">Home</a></li>
+                        <li><a href="products.html" data-translate="nav.products">Products</a></li>
+                        <li><a href="about.html" data-translate="nav.about">About</a></li>
+                        <li><a href="contact.html" data-translate="nav.contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.categories">Categories</h4>
+                    <ul>
+                        <li><a href="products.html?category=woodcraft" data-translate="categories.woodcraft">Woodcraft</a></li>
+                        <li><a href="products.html?category=natural" data-translate="categories.natural">Natural Products</a></li>
+                        <li><a href="products.html?category=traditional" data-translate="categories.traditional">Traditional Items</a></li>
+                        <li><a href="products.html" data-translate="categories.all">All Products</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-translate="footer.copyright">&copy; 2024 UIMA. All rights reserved. Crafted with love in Aindrahem, Tunisia by Mohamed Hmissi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 data-translate="cart.title">Shopping Cart</h2>
+            <div id="cart-items"></div>
+            <div class="cart-total">
+                <h3 data-translate="cart.total">Total: <span id="cart-total">$0.00</span></h3>
+                <button class="btn btn-primary" data-translate="cart.checkout">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="database.js"></script>
+    <script src="script.js"></script>
+    <script>
+    // Show loading spinner while about content loads
+    const spinner = document.getElementById('about-loading-spinner');
+    spinner.style.display = 'block';
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(() => { spinner.style.display = 'none'; }, 1000); // Simulate loading delay
+    });
+
+    // Add login/account button to navbar
+    function renderNavbarLogin() {
+        const navLogin = document.getElementById('navbar-login');
+        const user = JSON.parse(sessionStorage.getItem('uima_user') || 'null');
+        const back = encodeURIComponent(window.location.pathname + window.location.search);
+        if (!user) {
+            navLogin.innerHTML = `<a href=\"login.html?back=${back}\" class=\"nav-link nav-login-btn\" style=\"margin-left:1.2em;padding:0.5em 1.2em;border-radius:7px;background:#8B4513;color:#fff;font-weight:600;text-decoration:none;transition:background 0.18s;\">Login</a>`;
+        } else {
+            navLogin.innerHTML = `<a href=\"account.html\" class=\"nav-link nav-login-btn\" style=\"margin-left:1.2em;padding:0.5em 1.2em;border-radius:7px;background:#e7d3b7;color:#8B4513;font-weight:600;opacity:0.85;\">${user.name.split(' ')[0]}</a>`;
+        }
+    }
+    renderNavbarLogin();
+    </script>
+</body>
+</html> 

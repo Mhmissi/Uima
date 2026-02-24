@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <!-- High-quality gradients matching the Midjourney image -->
+    <linearGradient id="mainGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2C1810;stop-opacity:1" />
+      <stop offset="25%" style="stop-color:#4A3728;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#6B4423;stop-opacity:1" />
+      <stop offset="75%" style="stop-color:#8B4513;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#A0522D;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#B8860B;stop-opacity:1" />
+      <stop offset="30%" style="stop-color:#DAA520;stop-opacity:1" />
+      <stop offset="60%" style="stop-color:#F4A460;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#DEB887;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="innerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1A0F0A;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#2C1810;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#4A3728;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- High-quality filters -->
+    <filter id="elegantShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-color="#1A0F0A" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+  
+  <!-- Main logo symbol - centered and clean -->
+  <g transform="translate(60, 60)">
+    <!-- Outer ring -->
+    <circle cx="0" cy="0" r="50" fill="url(#mainGradient)" filter="url(#elegantShadow)"/>
+    
+    <!-- Inner ring with accent -->
+    <circle cx="0" cy="0" r="42" fill="none" stroke="url(#accentGradient)" 
+            stroke-width="2" opacity="0.8"/>
+    
+    <!-- Middle ring -->
+    <circle cx="0" cy="0" r="36" fill="url(#innerGradient)" opacity="0.9"/>
+    
+    <!-- Inner accent ring -->
+    <circle cx="0" cy="0" r="30" fill="none" stroke="url(#accentGradient)" 
+            stroke-width="1.5" opacity="0.7"/>
+    
+    <!-- Central element -->
+    <circle cx="0" cy="0" r="24" fill="url(#mainGradient)" opacity="0.95"/>
+    
+    <!-- Inner circle with accent -->
+    <circle cx="0" cy="0" r="18" fill="none" stroke="url(#accentGradient)" 
+            stroke-width="1.5" opacity="0.8"/>
+    
+    <!-- Core element -->
+    <circle cx="0" cy="0" r="12" fill="url(#innerGradient)" opacity="0.9"/>
+    
+    <!-- Central accent -->
+    <circle cx="0" cy="0" r="6" fill="url(#accentGradient)" opacity="0.8"/>
+    
+    <!-- Decorative elements around the perimeter -->
+    <g opacity="0.8">
+      <!-- Top elements -->
+      <circle cx="0" cy="-38" r="2.5" fill="url(#accentGradient)"/>
+      <circle cx="0" cy="-45" r="1.5" fill="url(#accentGradient)" opacity="0.6"/>
+      
+      <!-- Bottom elements -->
+      <circle cx="0" cy="38" r="2.5" fill="url(#accentGradient)"/>
+      <circle cx="0" cy="45" r="1.5" fill="url(#accentGradient)" opacity="0.6"/>
+      
+      <!-- Left elements -->
+      <circle cx="-38" cy="0" r="2.5" fill="url(#accentGradient)"/>
+      <circle cx="-45" cy="0" r="1.5" fill="url(#accentGradient)" opacity="0.6"/>
+      
+      <!-- Right elements -->
+      <circle cx="38" cy="0" r="2.5" fill="url(#accentGradient)"/>
+      <circle cx="45" cy="0" r="1.5" fill="url(#accentGradient)" opacity="0.6"/>
+      
+      <!-- Diagonal elements -->
+      <circle cx="-27" cy="-27" r="2" fill="url(#accentGradient)"/>
+      <circle cx="27" cy="-27" r="2" fill="url(#accentGradient)"/>
+      <circle cx="-27" cy="27" r="2" fill="url(#accentGradient)"/>
+      <circle cx="27" cy="27" r="2" fill="url(#accentGradient)"/>
+    </g>
+    
+    <!-- Connecting lines -->
+    <g opacity="0.5">
+      <!-- Vertical lines -->
+      <line x1="0" y1="-36" x2="0" y2="-42" stroke="url(#accentGradient)" stroke-width="1"/>
+      <line x1="0" y1="36" x2="0" y2="42" stroke="url(#accentGradient)" stroke-width="1"/>
+      
+      <!-- Horizontal lines -->
+      <line x1="-36" y1="0" x2="-42" y2="0" stroke="url(#accentGradient)" stroke-width="1"/>
+      <line x1="36" y1="0" x2="42" y2="0" stroke="url(#accentGradient)" stroke-width="1"/>
+      
+      <!-- Diagonal lines -->
+      <line x1="-25" y1="-25" x2="-30" y2="-30" stroke="url(#accentGradient)" stroke-width="0.8"/>
+      <line x1="25" y1="-25" x2="30" y2="-30" stroke="url(#accentGradient)" stroke-width="0.8"/>
+      <line x1="-25" y1="25" x2="-30" y2="30" stroke="url(#accentGradient)" stroke-width="0.8"/>
+      <line x1="25" y1="25" x2="30" y2="30" stroke="url(#accentGradient)" stroke-width="0.8"/>
+    </g>
+    
+    <!-- Inner connecting lines -->
+    <g opacity="0.4">
+      <line x1="-18" y1="-18" x2="-24" y2="-24" stroke="url(#accentGradient)" stroke-width="0.8"/>
+      <line x1="18" y1="-18" x2="24" y2="-24" stroke="url(#accentGradient)" stroke-width="0.8"/>
+      <line x1="-18" y1="18" x2="-24" y2="24" stroke="url(#accentGradient)" stroke-width="0.8"/>
+      <line x1="18" y1="18" x2="24" y2="24" stroke="url(#accentGradient)" stroke-width="0.8"/>
+    </g>
+  </g>
+</svg> 

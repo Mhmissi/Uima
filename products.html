@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - UIMA Artisan Woodcraft & Natural Products</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="logo.jpeg" alt="UIMA Logo" class="logo-image">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link" data-translate="nav.home">Home</a></li>
+                <li><a href="products.html" class="nav-link active" data-translate="nav.products">Products</a></li>
+                <li><a href="about.html" class="nav-link" data-translate="nav.about">About</a></li>
+                <li><a href="contact.html" class="nav-link" data-translate="nav.contact">Contact</a></li>
+                <li><a href="#cart" class="nav-link cart-icon"><i class="fas fa-shopping-bag"></i><span class="cart-count">0</span></a></li>
+            </ul>
+            <div class="navbar-login" id="navbar-login"></div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title" data-translate="products.title">Our Products</h1>
+            <p class="page-subtitle" data-translate="products.subtitle">Discover our handcrafted treasures from Aindrahem, Tunisia</p>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-category="all" data-translate="view.all">All Products</button>
+                <button class="filter-btn" data-category="woodcraft" data-translate="category.woodcraft">Woodcraft</button>
+                <button class="filter-btn" data-category="natural" data-translate="category.natural">Natural Products</button>
+                <button class="filter-btn" data-category="traditional" data-translate="category.traditional">Traditional</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add this above the products grid -->
+    <div class="search-bar-container" style="text-align:center; margin-bottom: 2rem;">
+        <input type="text" id="product-search" placeholder="Search products..." style="width: 60%; padding: 0.7rem 1.2rem; border-radius: 8px; border: 1.5px solid #c9a06c; font-size: 1.1rem;">
+    </div>
+
+    <!-- Add loading spinner before products load -->
+    <div id="products-loading-spinner" class="loading-spinner" style="display:none;"></div>
+
+    <!-- Products Section -->
+    <section class="products">
+        <div class="container">
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>UIMA</h3>
+                    <p data-translate="footer.description">Artisan woodcraft and natural products from the heart of Tunisia.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.quick.links">Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html" data-translate="nav.home">Home</a></li>
+                        <li><a href="products.html" data-translate="nav.products">Products</a></li>
+                        <li><a href="about.html" data-translate="nav.about">About</a></li>
+                        <li><a href="contact.html" data-translate="nav.contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.categories">Categories</h4>
+                    <ul>
+                        <li><a href="products.html?category=woodcraft" data-translate="category.woodcraft">Woodcraft</a></li>
+                        <li><a href="products.html?category=natural" data-translate="category.natural">Natural Products</a></li>
+                        <li><a href="products.html?category=traditional" data-translate="category.traditional">Traditional Items</a></li>
+                        <li><a href="products.html" data-translate="view.all">All Products</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-translate="footer.copyright">&copy; 2024 UIMA. All rights reserved. Crafted with love in Aindrahem, Tunisia by Mohamed Hmissi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 data-translate="cart.title">Shopping Cart</h2>
+            <div id="cart-items"></div>
+            <div class="cart-total">
+                <h3 data-translate="cart.total">Total: <span id="cart-total">$0.00</span></h3>
+                <button class="btn btn-primary" data-translate="cart.checkout">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add inventory alert to product card, after product info -->
+    <div class="inventory-alert" style="margin: 0.5rem 0; color: #d35400; font-weight: bold; display: none;"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.7/dist/umd/supabase.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+    // Supabase client is initialized in script.js
+
+    // --- Product Search, Filter, and Grid ---
+    let allProducts = [];
+    let allReviews = [];
+
+    async function loadAllProductsAndReviews() {
+      // Fetch products
+      const { data: products, error: prodError } = await supabaseClient
+        .from('products')
+        .select('*')
+        .order('created_at', { ascending: false });
+      if (prodError) {
+        document.getElementById('products-grid').innerHTML = '<div class="no-products"><p>Error loading products.</p></div>';
+        return;
+      }
+      allProducts = products || [];
+      // Fetch all reviews
+      const { data: reviews, error: revError } = await supabaseClient
+        .from('reviews')
+        .select('*');
+      allReviews = reviews || [];
+      renderProductsGrid(allProducts);
+    }
+
+    // Filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const cat = this.getAttribute('data-category');
+        filterAndRenderProducts(document.getElementById('product-search').value.trim().toLowerCase(), cat);
+      });
+    });
+
+    // Search
+    const searchInput = document.getElementById('product-search');
+    if (searchInput) {
+      searchInput.addEventListener('input', function() {
+        const query = this.value.trim().toLowerCase();
+        const catBtn = document.querySelector('.filter-btn.active');
+        const cat = catBtn ? catBtn.getAttribute('data-category') : 'all';
+        filterAndRenderProducts(query, cat);
+      });
+    }
+
+    function filterAndRenderProducts(query, category = 'all') {
+      let products = allProducts;
+      if (category && category !== 'all') {
+        products = products.filter(p => (p.category || '').toLowerCase() === category.toLowerCase());
+      }
+      if (query) {
+        products = products.filter(p =>
+          (p.name && p.name.toLowerCase().includes(query)) ||
+          (p.description && p.description.toLowerCase().includes(query)) ||
+          (p.category && p.category.toLowerCase().includes(query))
+        );
+      }
+      renderProductsGrid(products);
+    }
+
+    function renderProductsGrid(products) {
+      const grid = document.getElementById('products-grid');
+      grid.innerHTML = '';
+      if (!products.length) {
+        grid.innerHTML = '<div class="no-products"><p>No products found.</p></div>';
+        return;
+      }
+      products.forEach(product => {
+        let mainImage = (product.images && product.images.length) ? product.images[0] : (product.image_url || product.image || 'logo.jpeg');
+        let galleryHtml = '';
+        if (product.images && product.images.length > 1) {
+          galleryHtml = `
+            <div class="product-gallery">
+              <img src="${mainImage}" alt="${product.name}" class="product-image main-gallery-image" data-product-id="${product.id}" onerror="this.src='logo.jpeg'">
+              <div class="gallery-thumbnails">
+                ${product.images.map((img, i) => `<img src="${img}" class="gallery-thumb" data-product-id="${product.id}" data-img-idx="${i}" style="max-width:40px;max-height:40px;cursor:pointer;margin:2px;border-radius:4px;${i===0?'border:2px solid #8B4513;':''}">`).join('')}
+              </div>
+            </div>
+          `;
+        } else {
+          galleryHtml = `<img src="${mainImage}" alt="${product.name}" class="product-image" data-product-id="${product.id}" onerror="this.src='logo.jpeg'">`;
+        }
+        // Reviews for this product
+        const reviews = allReviews.filter(r => r.product_id === product.id);
+        let avg = 0;
+        if (reviews.length) avg = (reviews.reduce((sum, r) => sum + (r.rating || 0), 0) / reviews.length).toFixed(1);
+        const card = document.createElement('div');
+        card.className = 'product-card fade-in-up';
+        card.setAttribute('data-product-id', product.id);
+        card.innerHTML = `
+          ${galleryHtml}
+          <div class="product-info">
+            <h3 class="product-title">${product.name}</h3>
+            <p class="product-description">${product.description}</p>
+            <div class="product-price">${product.currency || 'TND'} ${Number(product.price).toFixed(2)}</div>
+            <div class="average-rating">${reviews.length ? `<span style='color:#f39c12;font-size:1.2em;'>${'★'.repeat(Math.round(avg))}${'☆'.repeat(5-Math.round(avg))}</span> <span style='color:#555;'>${avg} / 5 (${reviews.length} review${reviews.length>1?'s':''})</span>` : '<span style="color:#aaa;">No reviews yet</span>'}</div>
+            <button class="add-to-cart" onclick="addToCartSupabase('${product.id}')" ${(product.inventory <= 0) ? 'disabled' : ''}>
+              ${(product.inventory > 0) ? 'Add to Cart' : 'Out of Stock'}
+            </button>
+          </div>
+        `;
+        card.addEventListener('click', function(e) {
+          if (
+            e.target.classList.contains('add-to-cart') ||
+            e.target.classList.contains('gallery-thumb')
+          ) return;
+          window.location.href = `product.html?id=${product.id}`;
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    // Show loading spinner while products load
+    const spinner = document.getElementById('products-loading-spinner');
+    spinner.style.display = 'block';
+    document.addEventListener('DOMContentLoaded', async function() {
+      await loadAllProductsAndReviews();
+      spinner.style.display = 'none';
+      if (typeof cart === 'undefined') window.cart = JSON.parse(localStorage.getItem('uima_cart') || '[]');
+      if (typeof updateCartDisplay === 'function') updateCartDisplay();
+    });
+
+    // Add login/account button to navbar
+    function renderNavbarLogin() {
+      const navLogin = document.getElementById('navbar-login');
+      const user = JSON.parse(sessionStorage.getItem('uima_user') || 'null');
+      const back = encodeURIComponent(window.location.pathname + window.location.search);
+      if (!user) {
+        navLogin.innerHTML = `<a href="login.html?back=${back}" class="nav-link nav-login-btn" style="margin-left:1.2em;padding:0.5em 1.2em;border-radius:7px;background:#8B4513;color:#fff;font-weight:600;text-decoration:none;transition:background 0.18s;">Login</a>`;
+      } else {
+        navLogin.innerHTML = `<a href="account.html" class="nav-link nav-login-btn" style="margin-left:1.2em;padding:0.5em 1.2em;border-radius:7px;background:#e7d3b7;color:#8B4513;font-weight:600;opacity:0.85;">${user.name.split(' ')[0]}</a>`;
+      }
+    }
+    renderNavbarLogin();
+    </script>
+</body>
+</html> 
